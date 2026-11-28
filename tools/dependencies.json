@@ -406,5 +406,49 @@
     ],
     "patch": "tools/gpu_patches/sotc-fragment-regions-trial.patch.json",
     "scope": "Local compatibility correction: ordered read-only fragmented gathers resolve on-demand pool regions; producer-triggered bounded route evidence. No upstream pin updates, writable copyback or native game validation."
+  },
+  "review_20261128": {
+    "date": "2026-11-28",
+    "heads": {
+      "bloodborne-native/bloodborne-recomp": "c60ccf8be752b8690f2813505c4daf9eafdb136b",
+      "shadps4-emu/shadPS4": "d117c4413c763a651b019b32558b3ba931c5ab74",
+      "bmy/bbport-mac": "a69f56af2069df45357e86c27396baa945b53231",
+      "AjncSystem/ShadowOfTheColossus-PC": "c6f24fa9b4d414cd045bcf0b4b5ecaee189aa15e",
+      "KhronosGroup/SPIRV-Cross": "78b75e2d99ccf038fd525ba1effad3ebe7b6aeb4",
+      "luizgustavs/Pink-shadPS4": "4a3511ba9aa33b59ab0e57048013b0b85d29402a",
+      "KhronosGroup/MoltenVK": "5189f8de86ec365860f63bf1da736815cfaea5cd",
+      "bloodborne-native/bloodborne-runtime": "7556913df5a43255684e12ece65050e4a04c844b",
+      "boykopovar/AnyPS5": "16329049af3dfcea9a08ae293cfdd3c2421692ba",
+      "bloodborne-native/bbcpu": "3f9b6c1a11d5a443ee2e556a0d1f3aec4a73f0ca",
+      "shadexternals/mesa-kosmickrisp": "89621426a2390cf94f07187cd99a3d158d4295f5",
+      "ptitSeb/box64": "f46f9b428fa1c716fc3fefd398f11520e2dd61f8",
+      "bloodborne-native/bloodborne-mac": "1028f13a60095b06f7ce6a6fca5de7538ea1354d",
+      "wie-project/PS4Recomp": "47e63e57e8846a11ae7c2ce54db2f855617a2c9b",
+      "nacimoualla/orbis-on-macos": "3743444d25effbfb7983348719caac2633cb1c10"
+    },
+    "scope": "Default branch heads and selected graphics diffs. Package tags compared within the selected upstream naming series. Alternate runtimes and drivers reviewed by head, without auditing their full histories.",
+    "packages": {
+      "vulkan-headers": "v1.4.369",
+      "vulkan-loader": "v1.4.369",
+      "moltenvk": "v1.4.2",
+      "spirv-cross": "vulkan-sdk-1.4.363.0",
+      "sdl3": "release-3.4.20",
+      "fmt": "12.2.1",
+      "magic-enum": "v0.10.0",
+      "robin-map": "v1.4.1",
+      "vma": "v3.5.0",
+      "miniz": "3.1.2",
+      "xbyak": "v7.46",
+      "zydis": "v4.1.1",
+      "xxhash": "v0.8.4",
+      "boost": "boost-1.92.0",
+      "ffmpeg": "n9.1",
+      "spirv-headers": "v1.202609.0"
+    },
+    "backports": [
+      "bloodborne-native/bloodborne-runtime@7556913df5a43255684e12ece65050e4a04c844b",
+      "shadps4-emu/shadPS4@78a8a54dd5a25b05275d4918bd52d30f1511bbed"
+    ],
+    "build_pins_changed": false
   }
 }

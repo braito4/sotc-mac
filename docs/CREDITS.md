@@ -117,3 +117,7 @@ bloodborne-runtime `44de77d` (renderer QoS subset) and `1117dda` (GPU-only textu
   commit `3f9b6c1a11d5a443ee2e556a0d1f3aec4a73f0ca`. Extracted CPU project,
   uncached recompilation hashing, guest return recovery and shared trap handling;
   native ARM64 JIT and interpreter retained with checked SotC adapters.
+
+The GPU range tracker and its randomized test are by Adam Durham and were
+adapted from the GPL-2.0-or-later Bloodborne runtime. The cleared CMask behavior
+comes from shadPS4. [Upstream revisions and integration details](REFERENCE_REVIEW_20261128.md)

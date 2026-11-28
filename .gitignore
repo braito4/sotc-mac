@@ -188,3 +188,9 @@
 !/tools/package_runtime.py
 !/tools/launch_runtime.sh
 !/docs/BINARY.md
+
+!/tools/gpu_patches/sotc-range-cmask.patch.json
+!/tools/tests/test_reference_updates.py
+!/tools/tests/metadata_fill.cpp
+!/tools/tests/upstream_range_set.cpp
+!/docs/REFERENCE_REVIEW_20261128.md
