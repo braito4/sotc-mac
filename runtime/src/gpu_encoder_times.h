@@ -1,0 +1,150 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Stage-boundary sampling adapted from PS4Recomp e683c35facbb.
+#pragma once
+#import <Metal/Metal.h>
+#import <objc/runtime.h>
+#include <array>
+#include <atomic>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <mutex>
+#include <vector>
+
+@interface SotcEncoderSamples : NSObject {
+@public
+    id<MTLCounterSampleBuffer> buffer;
+    std::array<const char*, 256> labels;
+    NSUInteger count;
+}
+@end
+@implementation SotcEncoderSamples
+@end
+
+namespace SotcEncoderTimes {
+inline char key;
+inline std::mutex pool_mutex;
+inline std::vector<id<MTLCounterSampleBuffer>> pool;
+
+inline SotcEncoderSamples* Samples(id<MTLCommandBuffer> cmd) {
+    static const bool enabled = [] {
+        const char* value = std::getenv("SOTC_ENCODER_TIMES");
+        return value && std::strcmp(value, "1") == 0;
+    }();
+    if (!enabled) return nil;
+    static id<MTLCounterSet> timestamps = [device = cmd.device]() -> id<MTLCounterSet> {
+        if ([device supportsCounterSampling:MTLCounterSamplingPointAtStageBoundary]) {
+            for (id<MTLCounterSet> set in device.counterSets) {
+                if ([set.name isEqualToString:MTLCommonCounterSetTimestamp]) return set;
+            }
+        }
+        std::fprintf(stderr, "Metal encoder timing unavailable on %s\n", device.name.UTF8String);
+        return nil;
+    }();
+    if (!timestamps) return nil;
+    SotcEncoderSamples* samples = objc_getAssociatedObject(cmd, &key);
+    if (samples) return samples->buffer ? samples : nil;
+    samples = [SotcEncoderSamples new];
+    objc_setAssociatedObject(cmd, &key, samples, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    {
+        std::lock_guard lock(pool_mutex);
+        if (!pool.empty()) {
+            samples->buffer = pool.back();
+            pool.pop_back();
+        }
+    }
+    if (!samples->buffer) {
+        auto* desc = [MTLCounterSampleBufferDescriptor new];
+        desc.counterSet = timestamps;
+        desc.storageMode = MTLStorageModeShared;
+        desc.sampleCount = 4 * samples->labels.size();
+        NSError* error = nil;
+        samples->buffer = [cmd.device newCounterSampleBufferWithDescriptor:desc error:&error];
+        if (!samples->buffer) {
+            static std::once_flag warning;
+            std::call_once(warning, [&]{ std::fprintf(stderr, "Metal encoder timing allocation: %s\n",
+                                                     error.localizedDescription.UTF8String); });
+            return nil;
+        }
+    }
+    [cmd addCompletedHandler:^(id<MTLCommandBuffer> done) {
+        if (done.status != MTLCommandBufferStatusCompleted) return;
+        const auto n = std::min(samples->count, samples->labels.size());
+        NSData* data = [samples->buffer resolveCounterRange:NSMakeRange(0, 4 * n)];
+        if (n && data.length >= n * 4 * sizeof(MTLCounterResultTimestamp)) {
+            const auto* values = static_cast<const MTLCounterResultTimestamp*>(data.bytes);
+            uint64_t longest = 0;
+            NSUInteger peak = 0, stage = 0, valid = 0;
+            for (NSUInteger i = 0; i < n; ++i) {
+                const bool render = std::strcmp(samples->labels[i], "compute") &&
+                                    std::strcmp(samples->labels[i], "blit");
+                for (NSUInteger k = 0; k < (render ? 2 : 1); ++k) {
+                    const auto a = values[4*i+2*k].timestamp, b = values[4*i+2*k+1].timestamp;
+                    if (!a || b <= a || a == MTLCounterErrorValue || b == MTLCounterErrorValue) continue;
+                    ++valid;
+                    if (b-a > longest) { longest = b-a; peak = i; stage = k; }
+                }
+            }
+            static std::atomic_uint batches{0};
+            if (longest >= 25000000 || batches.fetch_add(1, std::memory_order_relaxed) % 4096 == 0) {
+                std::fprintf(stderr, "Metal encoder timing: buffer=%p peak=%s encoder=%zu stage=%zu "
+                        "ms=%.3f valid_intervals=%zu observed=%zu omitted=%zu\n",
+                        (__bridge void*)done, valid ? samples->labels[peak] : "unavailable",
+                        peak, stage, longest/1e6, valid, n, samples->count-n);
+            }
+        }
+        std::lock_guard lock(pool_mutex);
+        if (pool.size() < 32) pool.push_back(samples->buffer);
+    }];
+    return samples;
+}
+inline NSUInteger Next(SotcEncoderSamples* s, const char* label) {
+    const auto i = s->count++;
+    if (i >= s->labels.size()) return NSNotFound;
+    s->labels[i] = label;
+    return i * 4;
+}
+inline id<MTLRenderCommandEncoder> Render(id<MTLCommandBuffer> cmd, MTLRenderPassDescriptor* pass,
+                                          const char* label) {
+    if (auto* s = Samples(cmd)) {
+        const auto i = Next(s, label);
+        if (i != NSNotFound) {
+            pass = [pass copy];
+            auto* a = pass.sampleBufferAttachments[0];
+            a.sampleBuffer = s->buffer;
+            a.startOfVertexSampleIndex = i;
+            a.endOfVertexSampleIndex = i+1;
+            a.startOfFragmentSampleIndex = i+2;
+            a.endOfFragmentSampleIndex = i+3;
+        }
+    }
+    return [cmd renderCommandEncoderWithDescriptor:pass];
+}
+inline id<MTLComputeCommandEncoder> Compute(id<MTLCommandBuffer> cmd) {
+    if (auto* s = Samples(cmd)) {
+        const auto i = Next(s, "compute");
+        if (i != NSNotFound) {
+            auto* d = [MTLComputePassDescriptor computePassDescriptor];
+            d.dispatchType = MTLDispatchTypeSerial;
+            auto* a = d.sampleBufferAttachments[0];
+            a.sampleBuffer = s->buffer;
+            a.startOfEncoderSampleIndex = i; a.endOfEncoderSampleIndex = i+1;
+            return [cmd computeCommandEncoderWithDescriptor:d];
+        }
+    }
+    return [cmd computeCommandEncoderWithDispatchType:MTLDispatchTypeSerial];
+}
+inline id<MTLBlitCommandEncoder> Blit(id<MTLCommandBuffer> cmd) {
+    if (auto* s = Samples(cmd)) {
+        const auto i = Next(s, "blit");
+        if (i != NSNotFound) {
+            auto* d = [MTLBlitPassDescriptor blitPassDescriptor];
+            auto* a = d.sampleBufferAttachments[0];
+            a.sampleBuffer = s->buffer;
+            a.startOfEncoderSampleIndex = i; a.endOfEncoderSampleIndex = i+1;
+            return [cmd blitCommandEncoderWithDescriptor:d];
+        }
+    }
+    return [cmd blitCommandEncoder];
+}
+} // namespace SotcEncoderTimes

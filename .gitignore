@@ -194,3 +194,11 @@
 !/tools/tests/metadata_fill.cpp
 !/tools/tests/upstream_range_set.cpp
 !/docs/REFERENCE_REVIEW_20261128.md
+
+!/runtime/src/gpu_reference_swizzle.h
+!/runtime/src/gpu_encoder_times.h
+!/tools/tests/texture_retirement.cpp
+!/tools/tests/present_drawable.mm
+!/tools/tests/test_texture_retirement.py
+!/docs/REFERENCE_REVIEW_20261208.md
+!/tools/gpu_patches/sotc-december-renderer.patch.json

@@ -11,8 +11,10 @@ Colored noise on textures remains; stray geometry can still occur. Recent privat
 comparison runs completed without crashing, but stability is not guaranteed.
 This is a development build, not a finished port. Saves are not yet validated.
 
-The November 28 source build includes fixes for GPU memory ranges and reads of cleared
-color metadata. M1 gameplay verification is pending. [Dependency review](docs/REFERENCE_REVIEW_20261128.md)
+The December 8 source build updates model interpolation and formatted-resource handling,
+waits for pending direct texture copies before reusing guest memory, and requests readable
+Metal drawables for screen captures. Gameplay verification of this build is pending.
+[Reference review](docs/REFERENCE_REVIEW_20261208.md)
 
 ## Apple Silicon executable
 
