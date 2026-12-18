@@ -58,10 +58,23 @@ struct FreshSnapshot {
     void OnFailure(U64,U64,U64,U64,const void*,U64) {}
 };
 
+// Retains the exact completed snapshot rebound for this dispatch. Read-only
+// consumers must copy evidence while the guard is alive; no second guest read.
+struct ValidatedInputs {
+    bool valid{};
+    std::string entry;
+    id<MTLBuffer> snapshot=nil;
+    U64 sequence{},index_offset{},active{},threads{},count{};
+    std::array<unsigned,2> slots{},stride{};
+    std::array<U64,2> adjust{};
+    std::array<MetalFrame::Bound,2> outputs{};
+};
 class Scope {
+    ValidatedInputs validated;
     std::array<MetalFrame::Bound*,2> changed{};
     std::array<MetalFrame::Bound,2> original{};
 public:
+    const ValidatedInputs& Inputs() const {return validated;}
     id<MTLBuffer> args=nil;
     U64 args_offset{};
     Scope(const Scope&)=delete;
@@ -167,6 +180,11 @@ public:
             std::fprintf(stderr,"GPU scatter evidence: path=%s binary_saved=%u metadata_saved=%u; snapshot only, original producer and allocation ownership unknown\n",base.c_str(),unsigned(bin_ok),unsigned(meta_ok));
             stop("invalid_or_incomplete_indices");
         }
+        validated.valid=true;validated.entry=c.entry;validated.snapshot=snapshot;
+        validated.sequence=seq;validated.index_offset=index_at+adjust[1];
+        validated.active=r.active;validated.threads=threads;validated.count=count;
+        validated.slots=c.output_slot;validated.stride=c.stride;
+        validated.adjust={adjust[2],adjust[3]};validated.outputs={bound[2],bound[3]};
         // Bind exactly the validated data. No second read of mutable guest input, no clamping.
         for (unsigned i=0;i<2;++i) {
             changed[i]=refs[i];original[i]=*refs[i];refs[i]->buffer=snapshot;

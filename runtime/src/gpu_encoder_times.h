@@ -25,6 +25,19 @@ namespace SotcEncoderTimes {
 inline char key;
 inline std::mutex pool_mutex;
 inline std::vector<id<MTLCounterSampleBuffer>> pool;
+inline constexpr unsigned MaxBuffers = 8;
+inline unsigned allocated = 0;
+inline unsigned retry_after = 0;
+inline std::atomic_uint64_t skipped{0}, failures{0}, resolved{0};
+
+inline void ReportSkipped() {
+    const auto count = ++skipped;
+    if (count == 1 || count % 4096 == 0) {
+        std::fprintf(stderr, "Metal encoder coverage: resolved=%llu skipped=%llu allocation_failures=%llu\n",
+                     static_cast<unsigned long long>(resolved.load()), static_cast<unsigned long long>(count),
+                     static_cast<unsigned long long>(failures.load()));
+    }
+}
 
 inline SotcEncoderSamples* Samples(id<MTLCommandBuffer> cmd) {
     static const bool enabled = [] {
@@ -51,6 +64,15 @@ inline SotcEncoderSamples* Samples(id<MTLCommandBuffer> cmd) {
         if (!pool.empty()) {
             samples->buffer = pool.back();
             pool.pop_back();
+        } else if (retry_after) {
+            --retry_after;
+            ReportSkipped();
+            return nil;
+        } else if (allocated < MaxBuffers) {
+            ++allocated;
+        } else {
+            ReportSkipped();
+            return nil;
         }
     }
     if (!samples->buffer) {
@@ -61,6 +83,14 @@ inline SotcEncoderSamples* Samples(id<MTLCommandBuffer> cmd) {
         NSError* error = nil;
         samples->buffer = [cmd.device newCounterSampleBufferWithDescriptor:desc error:&error];
         if (!samples->buffer) {
+            // A smaller device limit may apply. Reuse completed buffers during backoff.
+            ++failures;
+            ReportSkipped();
+            {
+                std::lock_guard lock(pool_mutex);
+                --allocated;
+                retry_after = 4096;
+            }
             static std::once_flag warning;
             std::call_once(warning, [&]{ std::fprintf(stderr, "Metal encoder timing allocation: %s\n",
                                                      error.localizedDescription.UTF8String); });
@@ -68,9 +98,14 @@ inline SotcEncoderSamples* Samples(id<MTLCommandBuffer> cmd) {
         }
     }
     [cmd addCompletedHandler:^(id<MTLCommandBuffer> done) {
-        if (done.status != MTLCommandBufferStatusCompleted) return;
+        if (done.status != MTLCommandBufferStatusCompleted) {
+            ReportSkipped();
+            std::lock_guard lock(pool_mutex);
+            --allocated;
+            return;
+        }
         const auto n = std::min(samples->count, samples->labels.size());
-        NSData* data = [samples->buffer resolveCounterRange:NSMakeRange(0, 4 * n)];
+        NSData* data = n ? [samples->buffer resolveCounterRange:NSMakeRange(0, 4 * n)] : nil;
         if (n && data.length >= n * 4 * sizeof(MTLCounterResultTimestamp)) {
             const auto* values = static_cast<const MTLCounterResultTimestamp*>(data.bytes);
             uint64_t longest = 0;
@@ -85,6 +120,8 @@ inline SotcEncoderSamples* Samples(id<MTLCommandBuffer> cmd) {
                     if (b-a > longest) { longest = b-a; peak = i; stage = k; }
                 }
             }
+            if (valid) ++resolved;
+            else ReportSkipped();
             static std::atomic_uint batches{0};
             if (longest >= 25000000 || batches.fetch_add(1, std::memory_order_relaxed) % 4096 == 0) {
                 std::fprintf(stderr, "Metal encoder timing: buffer=%p peak=%s encoder=%zu stage=%zu "
@@ -92,9 +129,11 @@ inline SotcEncoderSamples* Samples(id<MTLCommandBuffer> cmd) {
                         (__bridge void*)done, valid ? samples->labels[peak] : "unavailable",
                         peak, stage, longest/1e6, valid, n, samples->count-n);
             }
+        } else {
+            ReportSkipped();
         }
         std::lock_guard lock(pool_mutex);
-        if (pool.size() < 32) pool.push_back(samples->buffer);
+        pool.push_back(samples->buffer);
     }];
     return samples;
 }

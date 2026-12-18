@@ -81,7 +81,8 @@ struct Capture {
             if(!get(at,&header,4)) {gaps|=Unavailable;return;}
             const auto type=header>>30;
             if(type!=2 && type!=3) {gaps|=OtherLayout;return;}
-            const std::size_t total=type==2 ? 1 : std::size_t((header>>16)&0x3fff)+2;
+            const bool padding = type == 2 || header == 0xffff1000u;
+            const std::size_t total = padding ? 1 : std::size_t((header >> 16) & 0x3fff) + 2;
             if(total>buffer.words-at) {gaps|=IncompletePacket;return;}
             if(total>WordBudget-scanned_words) {gaps|=WordLimit;return;}
             ++packets;scanned_words+=total;

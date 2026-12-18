@@ -18,7 +18,19 @@ if [[ "${SOTC_REUSE_SHADER_CACHE:-1}" == 1 ]]; then
     python3 tools/reuse_shader_cache.py --state "$sotc_state" --library "$sotc_renderer" --image "$sotc_image"
 fi
 export SOTC_DIAGNOSTIC_SECONDS="${SOTC_RUN_SECONDS:-180}" SOTC_GPU_UTILIZATION=1
-python3 tools/run_gpu_diagnostic.py --seconds "$SOTC_DIAGNOSTIC_SECONDS" --log "$sotc_root/logs/game-$(date -u +%Y%m%dT%H%M%SZ).log" --cooperative-stop -- "$sotc_root/work/sotc-arm64" "$sotc_image" --bootstrap --game-root "$SOTC_GAME_ROOT" --graphics-library "$sotc_renderer"
+sotc_log="$sotc_root/logs/game-$(date -u +%Y%m%dT%H%M%SZ).log"
+if [[ "${SOTC_GEOMETRY_MARK:-0}" == 1 ]]; then
+    export SOTC_ANIMATION_MARKS=1 BB_CAPTURE_DRAWS=1 BB_CAPTURE_DIR="$sotc_state/captures"
+    mkdir -p "$BB_CAPTURE_DIR"
+    sotc_log="$sotc_state/console.log"
+    printf 'Private geometry diagnostics in %s\n' "$sotc_state"
+fi
+sotc_status=0
+python3 tools/run_gpu_diagnostic.py --seconds "$SOTC_DIAGNOSTIC_SECONDS" --log "$sotc_log" --cooperative-stop -- "$sotc_root/work/sotc-arm64" "$sotc_image" --bootstrap --game-root "$SOTC_GAME_ROOT" --graphics-library "$sotc_renderer" || sotc_status=$?
+if [[ "${SOTC_GEOMETRY_MARK:-0}" == 1 ]]; then
+    python3 tools/analyze_geometry_marks.py "$sotc_state" || echo 'Geometry analysis incomplete.' >&2
+fi
+if [[ "$sotc_status" != 0 ]]; then exit "$sotc_status"; fi
 if [[ "${SOTC_REUSE_SHADER_CACHE:-1}" == 1 ]]; then
     python3 tools/reuse_shader_cache.py --state "$sotc_state" --complete
 fi
