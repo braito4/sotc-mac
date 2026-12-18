@@ -33,7 +33,31 @@ profile. The project does not distribute game-specific propagation profiles.
 Missing or ambiguous matches appear as gaps. A missing comparison gives no
 evidence that buffers agreed. Never publish raw buffers, game files or logs.
 
-## M1 observations
+## Joint surface writeback
+
+The source launcher accepts `SOTC_SURFACE_MODE=both` for two independently
+reviewed scatter entries and the corresponding five writeback records.
+Supply these through `SOTC_SCATTER_GUARD` and `SOTC_FRAGMENT_WRITEBACK`.
+The two surface records must reference the reviewed entries. The selector
+retains the initializer, both producers and the 1 MiB threshold. It pairs
+attribute slot 10 with position slot 13 for both surfaces. The existing
+renderer validates each fallback and submits the eligible outputs as a group.
+Direct pool bindings retain their original storage.
+
+Use `SOTC_SURFACE_MODE=positions` for the position-only comparison. With the
+mode unset, the launcher preserves existing choices. The public checkout
+contains no game-specific profiles. The new selector stops on missing or
+inconsistent inputs. The downloaded binary predates this source change.
+
+With geometry diagnostics enabled, `surface_writeback` distinguishes the
+selected slots from sampled completed transfers. The counts alone cannot
+establish which draw consumed a transfer. In each of three completed joint
+M1 runs, the marked draw preserved all 19,908 index words, 3,917 positions
+and 3,917 attributes. No nonfinite attribute record was observed in those
+draws. The owner reported no visible polygon artifacts in these runs.
+This is evidence for the tested route and private configuration only.
+
+## Earlier position-only observations
 
 The owner reported stray polygons on the fourth run with the revised recorder.
 In the marked affected draw, all 19,908 index words and all 3,917 shared
@@ -43,7 +67,7 @@ vertices had at least one nonfinite component. The matching producer sample
 had none. The automatic sample four seconds earlier showed the same attribute
 bytes. Other sessions also showed attribute changes.
 
-The private comparison updated positions only. Stale or aliased attributes
+The earlier private comparison updated positions only. Stale or aliased attributes
 are a candidate for a controlled comparison. The samples cannot identify
 the original writer or establish the cause of the visible polygons. Subsequent
 vertex transformations and other draws remain untested.

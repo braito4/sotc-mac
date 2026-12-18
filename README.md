@@ -11,9 +11,10 @@ Colored noise on textures remains; stray geometry can still occur. Recent privat
 comparison runs completed without crashing, but stability is not guaranteed.
 This is a development build, not a finished port. Saves are not yet validated.
 
-The December 18 source update handles PM4 NOP padding, bounds Metal timing
-allocations and adds opt-in geometry diagnostics. The M1 comparisons still
-show intermittent polygons. [Capture results and limitations](docs/GEOMETRY.md)
+The December 18 update includes paired attribute and position writeback for
+reviewed surface profiles. Three completed M1 trials had matching geometry
+and no reported stray polygons on the tested route. Wider visual validation
+remains open. [Capture results and limitations](docs/GEOMETRY.md)
 
 ## Apple Silicon executable
 

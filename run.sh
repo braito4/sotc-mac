@@ -12,6 +12,14 @@ mkdir -p work logs
 sotc_state=$(mktemp -d "$sotc_root/work/game-state-XXXXXX")
 source tools/runtime-settings.sh
 source tools/reference-render-settings.sh
+if [[ -n "${SOTC_SURFACE_MODE:-}" ]]; then
+    export SOTC_SURFACE_MODE
+    SOTC_FRAGMENT_WRITEBACK=$(python3 tools/surface_writeback.py)
+    export SOTC_FRAGMENT_WRITEBACK SOTC_FRAGMENT_PROVENANCE=1
+    export SOTC_SCATTER_GUARD_DIR="$sotc_state/scatter"
+    mkdir -p "$SOTC_SCATTER_GUARD_DIR"
+    printf 'Surface writeback mode %s\n' "$SOTC_SURFACE_MODE"
+fi
 sotc_renderer="$sotc_root/work/gpu-build-994846bb7bb5/libbbgpu.dylib"
 sotc_image="$sotc_root/work/sotc-graphics-arm64/boot-linked.bin"
 if [[ "${SOTC_REUSE_SHADER_CACHE:-1}" == 1 ]]; then

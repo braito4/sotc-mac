@@ -176,19 +176,54 @@ def slow_frames(path, events):
     return dict(count=len(rows), longest=sorted(rows, key=lambda x: -x['frame_ms'])[:20])
 
 
+PUBLISHED = re.compile(
+    r'Fragment writeback group: sequence=(\d+) entry=(\w+) outputs=2 slots=10,13 '
+    r'counter_slot=64 bytes=(\d+) completed=1 backing_published=1 staging_updated=1 '
+    r'counter_binding_unchanged=1\b')
+
+
+def surface_evidence(settings, published):
+    """Keep the requested mode, sampled transfers and per-draw comparisons distinct."""
+    records = (settings.get('SOTC_FRAGMENT_WRITEBACK') or '').split(';')
+    outputs = [row.split(',') for row in records[3:]]
+    entries = {row[0] for row in outputs}
+    both = (len(outputs) == 2 and len(entries) == 2 and '' not in entries and
+            all(row[1:] == ['10+13', '1048576'] for row in outputs))
+    matching = {seq for seq, entry, size in published if entry in entries and size == BASE}
+    return dict(mode=settings.get('SOTC_SURFACE_MODE'), both_outputs_configured=both,
+                sampled_joint_transfers=len(matching),
+                scope='Sampled completed transfers of the target sizes. No frame or allocation identity implied.')
+
+
 def analyze(run):
     closed, saved, events = {}, {}, []
+    settings, published = {}, set()
     report = dict(comparisons=[], marks=[], routes=[], gaps=[], scope='Byte changes can reflect intervening writes. '
                   'Sampled Metal completion times share a wall-clock interval with a frame, without causal attribution.')
     gaps = report['gaps']
     with (run / 'console.log').open(errors='replace') as stream:
         for line in stream:
+            if line.startswith('GPU supervisor:') and 'settings=' in line:
+                try:
+                    value = json.loads(line.split('settings=', 1)[1])
+                    if isinstance(value, dict):
+                        settings = value
+                except ValueError:
+                    gaps.append('Incomplete supervisor settings.')
+            if m := PUBLISHED.search(line):
+                published.add((int(m[1]), m[2], int(m[3])))
             if m := re.search(r'Frame capture: (\d+) passes written to (.+)$', line):
                 closed[m[2]] = int(m[1])
             if m := re.search(r'SOTC_GEOMETRY id=(\d+) saved=1 bytes=(\d+)', line):
                 saved[m[1]] = int(m[2])
             if m := SLOW.search(line):
                 events.append((int(m[1])/1e6, *map(float, m.group(3, 4, 5, 6))))
+    surface = report['surface_writeback'] = surface_evidence(settings, published)
+    if surface['mode'] == 'both':
+        if not surface['both_outputs_configured']:
+            gaps.append('Joint mode requested without both reviewed surface records.')
+        if not surface['sampled_joint_transfers']:
+            gaps.append('No sampled joint transfer at the target sizes.')
     events.sort()
     times = [r[0] for r in events]
     if (run / 'frames.csv').is_file():
@@ -262,6 +297,18 @@ def save_report(run):
     output.write_text(json.dumps(report, indent=2, allow_nan=False) + '\n')
     count = sum(r['status'] == 'compared' for r in report['comparisons'])
     print(f"Geometría · {count} comparaciones con vértices comunes · {output}", flush=True)
+    surface = report['surface_writeback']
+    if surface['mode'] == 'both':
+        print(f"Transferencias conjuntas registradas del tamaño esperado · {surface['sampled_joint_transfers']}",
+              flush=True)
+    labels = {'normal': 'F8', 'artifact': 'F9', 'auto': 'Automática'}
+    for pair in report['comparisons']:
+        if pair['status'] == 'compared':
+            print(f"{labels[pair['mark']]} · {pair['shared_vertices']} vértices comunes · "
+                  f"{pair['changed_positions']} posiciones distintas · "
+                  f"{pair['changed_attributes']} atributos distintos · "
+                  f"{pair['shared_attributes_f16x4']['draw_nonfinite']} atributos no finitos al dibujar",
+                  flush=True)
     if not count:
         print('No hay pares comparables. Se han registrado los motivos en el informe.', flush=True)
 

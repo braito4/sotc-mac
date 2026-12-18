@@ -37,7 +37,8 @@ compatible controller before starting. SDL's PS4/PS5 HID support is enabled.
 
 `tools/runtime-settings.sh` retains the tested single-pool, synchronous submission,
 safe-math and index-rebase settings. Shader-specific buffer profiles are not
-supplied or enabled by this launcher. Private comparison results using those
+bundled. For opt-in paired outputs with separately reviewed profiles, see
+[Joint surface writeback](GEOMETRY.md#joint-surface-writeback). Private comparison results using those
 profiles must not be interpreted as validation of this default configuration.
 
 For the optional reduced-graphics engine settings:

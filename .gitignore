@@ -218,3 +218,5 @@
 !/tools/tests/test_geometry_marks.py
 !/tools/tests/test_geometry_recorder.py
 !/tools/tests/test_polygon_frames.py
+!/tools/surface_writeback.py
+!/tools/tests/test_joint_surfaces.py
