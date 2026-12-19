@@ -12,6 +12,23 @@ mkdir -p work logs
 sotc_state=$(mktemp -d "$sotc_root/work/game-state-XXXXXX")
 source tools/runtime-settings.sh
 source tools/reference-render-settings.sh
+if [[ "${SOTC_ISOLATE_COMPUTE:-0}" == 1 ]]; then export SOTC_TEMPLE=1; fi
+if [[ "${SOTC_TEMPLE:-0}" == 1 ]]; then
+    export SOTC_GEOMETRY_MARK=1 SOTC_ENCODER_TIMES=1 SOTC_METAL_TIMING=1
+    export BB_IMAGE_SYNC_LOG=1 BB_IMAGE_ALIAS_PROBE=1
+fi
+if [[ "${SOTC_SAVE_TRIAL:-0}" == 1 ]]; then
+    if ! python3 -c 'import json, sys; sys.exit(json.load(open("work/host-build.json"))["options"].get("SOTC_SAVE_TRIAL") != "1")'; then
+        echo 'Rebuild with SOTC_SAVE_TRIAL=1 bash build.sh' >&2
+        exit 1
+    fi
+    export SOTC_SAVE_ROOT="$sotc_root/work/saves-local" SOTC_SAVE_TRACE=1 BB_SAVE_TRACE=1
+    [[ ! -L "$SOTC_SAVE_ROOT" ]] || { echo 'Refusing redirected save root.' >&2; exit 1; }
+    mkdir -p -m 700 "$SOTC_SAVE_ROOT"
+fi
+if [[ "${SOTC_TEMPLE:-0}" == 1 || "${SOTC_SAVE_TRIAL:-0}" == 1 ]]; then
+    export SOTC_SHADER_SEED="${SOTC_SHADER_SEED:-auto}"
+fi
 if [[ -n "${SOTC_SURFACE_MODE:-}" ]]; then
     export SOTC_SURFACE_MODE
     SOTC_FRAGMENT_WRITEBACK=$(python3 tools/surface_writeback.py)
@@ -33,10 +50,20 @@ if [[ "${SOTC_GEOMETRY_MARK:-0}" == 1 ]]; then
     sotc_log="$sotc_state/console.log"
     printf 'Private geometry diagnostics in %s\n' "$sotc_state"
 fi
+if [[ "${SOTC_SAVE_TRIAL:-0}" == 1 ]]; then
+    sotc_log="$sotc_state/console.log"
+    printf 'Private save diagnostics in %s\n' "$sotc_state"
+fi
 sotc_status=0
 python3 tools/run_gpu_diagnostic.py --seconds "$SOTC_DIAGNOSTIC_SECONDS" --log "$sotc_log" --cooperative-stop -- "$sotc_root/work/sotc-arm64" "$sotc_image" --bootstrap --game-root "$SOTC_GAME_ROOT" --graphics-library "$sotc_renderer" || sotc_status=$?
 if [[ "${SOTC_GEOMETRY_MARK:-0}" == 1 ]]; then
     python3 tools/analyze_geometry_marks.py "$sotc_state" || echo 'Geometry analysis incomplete.' >&2
+fi
+if [[ "${SOTC_TEMPLE:-0}" == 1 ]]; then
+    python3 tools/analyze_metal_timing.py "$sotc_state" || echo 'Timing analysis incomplete.' >&2
+fi
+if [[ "${SOTC_SAVE_TRIAL:-0}" == 1 ]]; then
+    python3 tools/analyze_savedata.py "$sotc_state" || echo 'Save analysis incomplete.' >&2
 fi
 if [[ "$sotc_status" != 0 ]]; then exit "$sotc_status"; fi
 if [[ "${SOTC_REUSE_SHADER_CACHE:-1}" == 1 ]]; then

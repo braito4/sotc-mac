@@ -220,3 +220,17 @@
 !/tools/tests/test_polygon_frames.py
 !/tools/surface_writeback.py
 !/tools/tests/test_joint_surfaces.py
+
+!/docs/TEMPLE.md
+!/runtime/src/bootstrap_save_dialog.h
+!/runtime/src/gpu_temple_trace.h
+!/runtime/src/gpu_compute_isolation.h
+!/tools/gpu_patches/sotc-temple.patch.json
+!/tools/analyze_metal_timing.py
+!/tools/analyze_trial_performance.py
+!/tools/analyze_savedata.py
+!/tools/test_savedata_trial.py
+!/tools/tests/test_temple_trace.py
+!/tools/tests/test_shader_cache_trial.py
+!/tools/tests/test_metal_timing.py
+!/tools/tests/savedata_fixture.c

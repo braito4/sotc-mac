@@ -3,6 +3,7 @@
 #pragma once
 #import <Metal/Metal.h>
 #import <objc/runtime.h>
+#include "gpu_compute_isolation.h"
 #include <array>
 #include <atomic>
 #include <cstdio>
@@ -16,6 +17,8 @@
     id<MTLCounterSampleBuffer> buffer;
     std::array<const char*, 256> labels;
     NSUInteger count;
+    SotcTemple::Trace trace;
+    std::array<bool, 256> isolated;
 }
 @end
 @implementation SotcEncoderSamples
@@ -117,11 +120,27 @@ inline SotcEncoderSamples* Samples(id<MTLCommandBuffer> cmd) {
                     const auto a = values[4*i+2*k].timestamp, b = values[4*i+2*k+1].timestamp;
                     if (!a || b <= a || a == MTLCounterErrorValue || b == MTLCounterErrorValue) continue;
                     ++valid;
+                    // Report every isolated slow interval, even when it is not the maximum.
+                    if (samples->isolated[i] && !samples->trace.omitted[i] && b-a >= 25000000) {
+                        for (const auto& r : samples->trace.records) {
+                            if (r.encoder != i || r.indirect || r.repeats != 1) continue;
+                            std::fprintf(stderr,"SOTC_ISOLATED wall_us=%lld ms=%.3f shader=%s grid=%ux%ux%u threads=%ux%ux%u\n",
+                                SotcTemple::WallUs(), (b-a)/1e6, r.entry, r.x, r.y, r.z, r.tx, r.ty, r.tz);
+                        }
+                    }
                     if (b-a > longest) { longest = b-a; peak = i; stage = k; }
                 }
             }
             if (valid) ++resolved;
             else ReportSkipped();
+            if (valid && longest >= 250000000 && !std::strcmp(samples->labels[peak], "compute")) {
+                samples->trace.Report(static_cast<unsigned>(peak), longest/1e6);
+                if (SotcIsolation::Enabled() && !samples->isolated[peak]) {
+                    const unsigned count = SotcIsolation::window.Learn(samples->trace, peak, longest/1e6);
+                    if (count) std::fprintf(stderr,"SOTC_ISOLATION_ARM entries=%u budget=%u\n",
+                                            count, SotcIsolation::Window::Budget);
+                }
+            }
             static std::atomic_uint batches{0};
             if (longest >= 25000000 || batches.fetch_add(1, std::memory_order_relaxed) % 4096 == 0) {
                 std::fprintf(stderr, "Metal encoder timing: buffer=%p peak=%s encoder=%zu stage=%zu "
@@ -136,6 +155,22 @@ inline SotcEncoderSamples* Samples(id<MTLCommandBuffer> cmd) {
         pool.push_back(samples->buffer);
     }];
     return samples;
+}
+inline bool Separate(id<MTLCommandBuffer> cmd, const char* entry) {
+    if (!SotcIsolation::Enabled() || !entry) return false;
+    auto* s = Samples(cmd);
+    return s && s->count < s->labels.size() && s->trace.records.size() < SotcTemple::Trace::Limit &&
+           SotcIsolation::window.Select(entry);
+}
+inline void Dispatch(id<MTLCommandBuffer> cmd, const char* entry, bool indirect,
+                     unsigned x, unsigned y, unsigned z, unsigned tx, unsigned ty, unsigned tz, bool isolated = false) {
+    auto* s = (SotcEncoderSamples*)objc_getAssociatedObject(cmd, &key);
+    if (!s || !s->buffer || !s->count || s->count > s->labels.size()) return;
+    const auto index = s->count-1;
+    if (!std::strcmp(s->labels[index], "compute")) {
+        s->trace.Add(static_cast<unsigned>(index),entry,indirect,x,y,z,tx,ty,tz);
+        s->isolated[index] = isolated;
+    }
 }
 inline NSUInteger Next(SotcEncoderSamples* s, const char* label) {
     const auto i = s->count++;

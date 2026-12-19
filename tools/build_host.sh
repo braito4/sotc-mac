@@ -77,7 +77,7 @@ BB_DEPS="$trial_deps" bash "$trial_root/tools/build_cpu.sh" "$cpu_repo"
         "$runtime_repo/src/runtime_file.c" "$trial_root/runtime/src/platform_arm64.c"
         "$trial_work/runtime_mutex_diagnostic.c" "$runtime_repo/src/runtime_rwlock.c")
     if [[ "${SOTC_SAVE_TRIAL:-0}" == 1 ]]; then
-        trial_support+=("$trial_root/runtime/src/bootstrap_savedata_trial.c")
+        trial_support+=("$trial_root/runtime/src/bootstrap_savedata_trial.c" -framework CoreFoundation)
     fi
     trial_libraries=("$trial_work/libbbcpu-context.a" "$trial_deps/lib/libZydis.a" "$trial_deps/lib/libZycore.a")
     trial_sources=("${trial_support[@]}" "$trial_root/runtime/src/runtime_memory_arm64.c" "${trial_libraries[@]}")

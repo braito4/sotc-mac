@@ -150,6 +150,22 @@ static int32_t initialize(const void *unused) {
 static int title_ok(const TitleId *title) {
     return !title || (strnlen(title->data,10)==9 && !memcmp(title->data,"CUSA08809",9));
 }
+/* Only list the current local user's existing slots. Never mount or create on lookup. */
+int sotc_save_read_slot(const char name[32], void *metadata, size_t size) {
+    if (!name || !metadata || size!=sizeof(Param) || !valid_name(name,32)) return -1;
+    bootstrap_files_lock();
+    int result=-1;
+    if (initialized) {
+        char data[512],meta[512];
+        struct stat st;
+        snprintf(data,sizeof(data),"%s/%s",base,name);
+        snprintf(meta,sizeof(meta),"%s/%s.sce_sys",base,name);
+        if (plain_path(data) && !lstat(data,&st) && S_ISDIR(st.st_mode))
+            result=read_param(meta,metadata);
+    }
+    bootstrap_files_unlock();
+    return result;
+}
 static int slot_of(const MountPoint *p) {
     if (!p || strnlen(p->data,sizeof(p->data))==sizeof(p->data)) return -1;
     for (int i=0;i<SLOTS;++i) { char point[16]; snprintf(point,sizeof(point),"/savedata%d",i);

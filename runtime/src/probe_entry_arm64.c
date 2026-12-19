@@ -609,7 +609,7 @@ int main(int argc, char **argv) {
     struct { uint64_t count; const char *args[2]; } params = {1, {"/app0/eboot.bin", NULL}};
     const uint64_t args[] = {(uintptr_t)&params, (uintptr_t)guest_exit};
     #ifdef SOTC_SAVE_TRIAL
-    printf("Save trial build: SOTC_SAVE_ROOT=%s; dialogs remain unavailable.\n",getenv("SOTC_SAVE_ROOT") ? getenv("SOTC_SAVE_ROOT") : "disabled");
+    printf("Save trial build: SOTC_SAVE_ROOT=%s\n",getenv("SOTC_SAVE_ROOT") ? getenv("SOTC_SAVE_ROOT") : "disabled");
 #endif
     printf("Diagnostic only: %s; %s; %s; savedata policy reported separately.\n",
            bootstrap ? "narrow bootstrap contracts" : "all imports stop",
