@@ -7,9 +7,15 @@ by, endorsed by, or otherwise associated with Sony or Sony Interactive
 Entertainment. All trademarks belong to their respective owners.
 
 **Playable on Apple M1 with 16 GB RAM, with visual artifacts and low frame rates.**
-Colored noise on textures remains; stray geometry can still occur. Recent private
-comparison runs completed without crashing, but stability is not guaranteed.
-This is a development build, not a finished port. Saves are not yet validated.
+Stray geometry, incomplete rendering and memory exhaustion remain possible.
+Save persistence is still experimental.
+
+The December 20 source update adds [sampled parameter snapshots](docs/GEOMETRY.md)
+and separates invalid compute output from changes during transfer. In a private
+M1 run the tester defeated the first colossus and reported a smooth statue
+collapse. Both combat captures show rendering defects. The session later
+ended with a Metal out-of-memory error. The downloadable build predates
+these diagnostics.
 
 The December 19 source update adds [temple diagnostics and experimental
 saves](docs/TEMPLE.md). It can isolate repeated compute dispatches after a
@@ -58,7 +64,7 @@ SOTC_RUN_SECONDS=0 bash run.sh /absolute/path/to/CUSA08809
 
 The repository uses a single `main` branch. Historical trial launchers, duplicate
 trial patches, captures and generated builds are excluded from the current tree.
-Recent sampled input-freeze experiments are not part of this build.
+Input snapshots require a reviewed local profile and explicit opt-in.
 
 [Corrections and validation limits](docs/CORRECTIONS.md) ·
 [Credits and licenses](docs/CREDITS.md)

@@ -106,6 +106,7 @@ def compare(producer, draw):
         seen[v] = 1
     changed = outside = unmatched = checked = 0
     pos = attr = nonfinite_p = nonfinite_d = 0
+    unchanged_bad = newly_bad = 0
     bad_attr_p = bad_attr_d = zero_attr_d = 0
     examples = []
     end = BASE + 4 * (start + count)
@@ -129,6 +130,8 @@ def compare(producer, draw):
         bad_p = not all(map(math.isfinite, struct.unpack_from('<fff', producer, p)))
         nonfinite_p += bad_p
         dp = producer[p:p+12] != draw[p:p+12]
+        unchanged_bad += bad_p and not dp
+        newly_bad += bad_d and not bad_p
         da = producer[a:a+8] != draw[a:a+8]
         # The reviewed surface layout uses four half floats. Count by vertex
         # and keep that interpretation separate from the byte comparison.
@@ -144,7 +147,8 @@ def compare(producer, draw):
                 index_words_compared=max(0, min(start+count, active//4)-start), index_words_changed=changed,
                 outside_vertex_array=outside, draw_only_vertices=unmatched, shared_vertices=checked,
                 changed_positions=pos, changed_attributes=attr, nonfinite_shared_producer=nonfinite_p,
-                nonfinite_draw_vertices=nonfinite_d, shared_attributes_f16x4=dict(
+                nonfinite_draw_vertices=nonfinite_d, nonfinite_shared_unchanged=unchanged_bad,
+                nonfinite_shared_new_at_draw=newly_bad, shared_attributes_f16x4=dict(
                     producer_nonfinite=bad_attr_p, draw_nonfinite=bad_attr_d, draw_all_bytes_zero=zero_attr_d),
                 examples=examples)
 
@@ -305,6 +309,9 @@ def save_report(run):
     for pair in report['comparisons']:
         if pair['status'] == 'compared':
             print(f"{labels[pair['mark']]} · {pair['shared_vertices']} vértices comunes · "
+                  f"{pair['nonfinite_shared_producer']} posiciones no finitas al calcular · "
+                  f"{pair['nonfinite_shared_unchanged']} de ellas idénticas al dibujar · "
+                  f"{pair['nonfinite_shared_new_at_draw']} nuevas no finitas al dibujar · "
                   f"{pair['changed_positions']} posiciones distintas · "
                   f"{pair['changed_attributes']} atributos distintos · "
                   f"{pair['shared_attributes_f16x4']['draw_nonfinite']} atributos no finitos al dibujar",

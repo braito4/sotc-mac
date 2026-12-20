@@ -1,4 +1,4 @@
-# December 18 Metal geometry diagnostics
+# Metal geometry diagnostics
 
 This source update adds opt-in capture for indexed indirect geometry. The
 default launch keeps diagnostics off and CPU texture snapshots enabled. Set
@@ -56,6 +56,55 @@ M1 runs, the marked draw preserved all 19,908 index words, 3,917 positions
 and 3,917 attributes. No nonfinite attribute record was observed in those
 draws. The owner reported no visible polygon artifacts in these runs.
 This is evidence for the tested route and private configuration only.
+
+## December 20 parameter comparison
+
+The source build supports a bounded comparison for the paired surface
+profile above. Use only with a locally verified input layout for both
+shaders. Each input record gives the Metal slot, the push-data byte offset
+of its offset adjustment (256 means none), and the vertex stride in bytes.
+The accepted layout uses two float3 histories and one raw parameter block.
+The launcher checks the layout but cannot verify the identity of a private
+shader. Keep all generated data local.
+
+With the reviewed guard and writeback records already exported, run
+
+```sh
+SOTC_SURFACE_MODE=both SOTC_SURFACE_INPUTS='11:90:12;12:91:12;14:256:0' \
+  SOTC_PARAMETER_BINDING=snapshot SOTC_ISOLATE_COMPUTE=1 SOTC_RUN_SECONDS=1800 \
+  bash run.sh /absolute/path/to/CUSA08809
+```
+
+For the control set `SOTC_PARAMETER_BINDING=original`. Both modes snapshot
+history slots 11 and 12. The snapshot variant also binds the captured copy
+of parameter slot 14. The control keeps the original parameter binding.
+The two variants share the same pre-dispatch copy and post-dispatch audit.
+Matching endpoints cannot rule out a temporary overwrite during a dispatch.
+
+The renderer samples eligible occurrences 1, 2, 64 and 256 per entry.
+It validates active indices before changing bindings and restores the
+original bindings after dispatch. The snapshot changes timing and requires
+additional memory and disk space. Leave the parameter option unset for
+ordinary runs. The new comparison disables extra texture hash reads.
+
+Review `surface-input-summary.json` for actual input routes, completed
+outputs and audit gaps. A missing sample provides no evidence of validity.
+In `geometry-report.json`, `nonfinite_shared_unchanged` counts invalid
+positions that reached the draw byte-for-byte. The field
+`nonfinite_shared_new_at_draw` counts positions that became nonfinite
+between compute and draw. Both count unique shared vertices.
+
+### M1 observations
+
+A control draw had 1,932 nonfinite positions among 3,917 shared vertices.
+Two subsequent short snapshot trials had zero in their sampled draws and
+no reported stray polygons. On the longer first-colossus run, all eight
+sampled compute outputs had finite active positions. The automatic and
+two manual comparisons each preserved 3,917 positions and attributes.
+The tester pressed both F8 and F9 during the visual failure. Both images
+show black regions, so the F8 label cannot serve as a clean reference.
+The second surface lacked a matching draw in each trace. Other draws,
+texture content and pass ordering remain unverified.
 
 ## Earlier position-only observations
 

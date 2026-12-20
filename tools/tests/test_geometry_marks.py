@@ -51,6 +51,22 @@ class GeometryTest(unittest.TestCase):
         self.assertEqual((r['shared_vertices'], r['changed_positions'], r['changed_attributes']), (2, 1, 1))
         self.assertEqual((r['nonfinite_draw_vertices'], r['index_words_changed']), (1, 1))
 
+    def test_nonfinite_positions_before_and_after_transfer(self):
+        p, d = samples()
+        struct.pack_into('<f', p, 0, float('nan'))
+        d[:12] = p[:12]
+        struct.pack_into('<f', d, 12, float('inf'))
+        struct.pack_into('<f', p, 24, float('-inf'))
+        struct.pack_into('<f', d, 24, float('nan'))
+        result = geo.compare(p, d)
+        self.assertEqual(result['nonfinite_shared_producer'], 2)
+        self.assertEqual(result['nonfinite_draw_vertices'], 3)
+        self.assertEqual(result['nonfinite_shared_unchanged'], 1)
+        self.assertEqual(result['nonfinite_shared_new_at_draw'], 1)
+        # A draw-only vertex cannot be classified as newly nonfinite.
+        struct.pack_into('<I', p, geo.BASE+4, 0)
+        self.assertEqual(geo.compare(p, d)['nonfinite_shared_new_at_draw'], 0)
+
     def test_attribute_counts_use_unique_shared_vertices(self):
         p, d = samples()
         struct.pack_into('<4e', d, geo.POS, float('nan'), float('inf'), 0, 0)

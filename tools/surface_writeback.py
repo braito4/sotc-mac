@@ -35,8 +35,14 @@ def select(mode, guard, writeback):
 
 if __name__ == '__main__':
     try:
-        print(select(os.environ.get('SOTC_SURFACE_MODE', ''),
-                     os.environ.get('SOTC_SCATTER_GUARD', ''),
-                     os.environ.get('SOTC_FRAGMENT_WRITEBACK', '')))
+        records = select(os.environ.get('SOTC_SURFACE_MODE', ''),
+                         os.environ.get('SOTC_SCATTER_GUARD', ''),
+                         os.environ.get('SOTC_FRAGMENT_WRITEBACK', ''))
+        if sys.argv[1:] == ['--capture-entries']:
+            print('|'.join(row.split(',')[0] for row in records.split(';')[3:]))
+        elif len(sys.argv) == 1:
+            print(records)
+        else:
+            raise ValueError('Unknown surface selector option.')
     except ValueError as exc:
         sys.exit(str(exc))

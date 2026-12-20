@@ -234,3 +234,9 @@
 !/tools/tests/test_shader_cache_trial.py
 !/tools/tests/test_metal_timing.py
 !/tools/tests/savedata_fixture.c
+
+!/tools/gpu_patches/sotc-surface-inputs.patch.json
+!/tools/analyze_surface_inputs.py
+!/tools/tests/test_surface_inputs.py
+!/tools/analyze_texture_uploads.py
+!/tools/tests/test_texture_uploads.py

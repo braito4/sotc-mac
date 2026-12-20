@@ -1,0 +1,29 @@
+{
+  "description": "Snapshot selected inputs before guard completion and bind them for sampled dispatches.",
+  "lines": [
+    "--- a/gpu/shadps4/video_core/renderer_metal/mtl_frame.mm",
+    "+++ b/gpu/shadps4/video_core/renderer_metal/mtl_frame.mm",
+    "@@ -2132,7 +2132,10 @@",
+    "     }",
+    "     SotcBindingRoute::Before(o);",
+    "     SotcFragmentWriteback::Scope propagation(o, device, [&]{CommitChunk(o);});",
+    "+    propagation.PrepareSources(o, device, [&]{return BlitEncoder(o);});",
+    "     SotcFragment::Scope guard(o, device, [&]{return BlitEncoder(o);}, [&]{CommitChunk(o);}, x, y, z);",
+    "+    propagation.ObserveGuard(guard);",
+    "+    propagation.CaptureSources(o, guard);",
+    "     SotcProducerInput::Scope input(o, device, [&]{return BlitEncoder(o);}, [&]{CommitChunk(o);}, x, y, z);",
+    "     SotcProducerBundle::Capture producer(o, device, [&]{return BlitEncoder(o);}, x, y, z);",
+    "     const bool isolate = o.cmd && p->shader && o.pending.empty() &&",
+    "@@ -2163,7 +2166,10 @@",
+    "     }",
+    "     SotcBindingRoute::Before(o);",
+    "     SotcFragmentWriteback::Scope propagation(o, device, [&]{CommitChunk(o);});",
+    "+    propagation.PrepareSources(o, device, [&]{return BlitEncoder(o);});",
+    "     SotcFragment::Scope guard(o, device, [&]{return BlitEncoder(o);}, [&]{CommitChunk(o);}, 0, 1, 1, ref.buffer, ref.offset + offset);",
+    "+    propagation.ObserveGuard(guard);",
+    "+    propagation.CaptureSources(o, guard);",
+    "     SotcProducerInput::Scope input(o, device, [&]{return BlitEncoder(o);}, [&]{CommitChunk(o);}, 0, 1, 1, guard.args, guard.args_offset);",
+    "     SotcProducerBundle::Capture producer(o, device, [&]{return BlitEncoder(o);}, 0, 1, 1, input.args, input.args_offset);",
+    "     id<MTLComputeCommandEncoder> enc = ComputeEncoder(o);"
+  ]
+}

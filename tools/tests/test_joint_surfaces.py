@@ -1,5 +1,7 @@
 """Regression controls for paired attribute and position writeback."""
 import json
+import os
+import subprocess
 from pathlib import Path
 import sys
 import tempfile
@@ -33,6 +35,30 @@ class JointSurfaceTest(unittest.TestCase):
                 select('both', guard, records)
         with self.assertRaises(ValueError):
             select('unknown', self.guard, self.records)
+
+    def test_parameter_binding_uses_only_the_two_reviewed_entries(self):
+        env = dict(os.environ, SOTC_SURFACE_MODE='both', SOTC_SCATTER_GUARD=self.guard,
+                   SOTC_FRAGMENT_WRITEBACK=self.records, SOTC_SURFACE_INPUTS='11:90:12;12:91:12;14:256:0',
+                   SOTC_SURFACE_ORIGINAL_CONSTANT_SLOT='14', BB_IMAGE_SYNC_LOG='1')
+        root = Path(__file__).resolve().parents[2]
+        script = 'source tools/reference-render-settings.sh; sotc_surface_parameters'
+        checks = """
+[[ $SOTC_WRITEBACK_CAPTURE_ENTRIES == 'a|b' && $SOTC_WRITEBACK_ACTIVE == 1 ]]
+[[ $SOTC_SURFACE_CONSTANT_AUDIT == 1 && $SOTC_FRAGMENT_GATHER == 1 ]]
+[[ $BB_IMAGE_UPLOAD_BASELINE == 0 && -z ${BB_IMAGE_SYNC_LOG+x} ]]
+"""
+        for mode, slot in [('snapshot', ''), ('original', '14')]:
+            subprocess.run(['bash', '-eu', '-c', script + checks +
+                            '[[ "${SOTC_SURFACE_ORIGINAL_CONSTANT_SLOT:-}" == "' + slot + '" ]]'],
+                           cwd=root, env=dict(env, SOTC_PARAMETER_BINDING=mode), check=True)
+        for override in [dict(SOTC_SURFACE_MODE='positions'), dict(SOTC_SCATTER_GUARD=''),
+                         dict(SOTC_SURFACE_INPUTS='11:90:12'), dict(SOTC_PARAMETER_BINDING='guess')]:
+            trial = dict(env, SOTC_PARAMETER_BINDING='snapshot')
+            trial.update(override)
+            out = subprocess.run(['bash', '-eu', '-c', script], cwd=root, env=trial, capture_output=True)
+            self.assertEqual(out.returncode, 24)
+        subprocess.run(['bash', '-eu', '-c', script + '\n[[ -z ${SOTC_WRITEBACK_CAPTURE_ENTRIES+x} ]]'],
+                       cwd=root, env=dict(env, SOTC_PARAMETER_BINDING=''), check=True)
 
     def test_sampled_transfers_are_separate_from_draw_evidence(self):
         settings = {'SOTC_SURFACE_MODE':'both', 'SOTC_FRAGMENT_WRITEBACK':self.records}

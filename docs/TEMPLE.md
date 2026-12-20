@@ -59,3 +59,22 @@ including after a renderer change. For an explicit warm-only comparison,
 set `SOTC_SHADER_SEED=best`. That mode fails if it cannot prepare a compatible
 cache. Set `SOTC_SHADER_SEED=cold` for a fresh cache. Only successful runs
 receive a completion marker.
+
+## December 20 route and memory observations
+
+The M1 tester defeated the first colossus and reported the statue collapse
+played without perceptible lag. No sampled compute peak reached 250 ms.
+This leaves the isolation trigger untested on this run. Both manual
+combat captures show incomplete rendering. See [geometry](GEOMETRY.md)
+for the scope of the comparison.
+
+At 698.546 s the session stopped with Metal command buffer error 8
+(out of memory) and exit 23. The last two allocation samples went from
+7,852 to 11,832 MiB against a recommended working set of 12,124 MiB.
+The increase alone cannot identify the responsible allocation. There
+was no save commit in this run.
+
+Temple diagnostics now write `texture-report.json` from existing frame
+counters. The report retains the largest registration sample from the
+first 60 seconds and omits the 30–90 second comparison on failed runs.
+Candidate image bytes may include mip levels skipped during upload.

@@ -37,6 +37,7 @@ if [[ -n "${SOTC_SURFACE_MODE:-}" ]]; then
     mkdir -p "$SOTC_SCATTER_GUARD_DIR"
     printf 'Surface writeback mode %s\n' "$SOTC_SURFACE_MODE"
 fi
+sotc_surface_parameters
 sotc_renderer="$sotc_root/work/gpu-build-994846bb7bb5/libbbgpu.dylib"
 sotc_image="$sotc_root/work/sotc-graphics-arm64/boot-linked.bin"
 if [[ "${SOTC_REUSE_SHADER_CACHE:-1}" == 1 ]]; then
@@ -60,10 +61,15 @@ if [[ "${SOTC_GEOMETRY_MARK:-0}" == 1 ]]; then
     python3 tools/analyze_geometry_marks.py "$sotc_state" || echo 'Geometry analysis incomplete.' >&2
 fi
 if [[ "${SOTC_TEMPLE:-0}" == 1 ]]; then
+    python3 tools/analyze_texture_uploads.py "$sotc_state" "$sotc_status" || echo 'Texture analysis incomplete.' >&2
     python3 tools/analyze_metal_timing.py "$sotc_state" || echo 'Timing analysis incomplete.' >&2
 fi
 if [[ "${SOTC_SAVE_TRIAL:-0}" == 1 ]]; then
     python3 tools/analyze_savedata.py "$sotc_state" || echo 'Save analysis incomplete.' >&2
+fi
+if [[ -n "${SOTC_PARAMETER_BINDING:-}" ]]; then
+    python3 tools/analyze_surface_inputs.py "$SOTC_SCATTER_GUARD_DIR" --output-slot 13 \
+        --output "$sotc_state/surface-input-summary.json" || echo 'Surface analysis incomplete.' >&2
 fi
 if [[ "$sotc_status" != 0 ]]; then exit "$sotc_status"; fi
 if [[ "${SOTC_REUSE_SHADER_CACHE:-1}" == 1 ]]; then

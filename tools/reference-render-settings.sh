@@ -3,3 +3,29 @@ if [[ "${BB_LOW_MEMORY:-0}" == 1 || "${SOTC_RAM_PROFILE:-auto}" == conservative 
     export BB_GC_BUDGET_CAP_MB="${BB_GC_BUDGET_CAP_MB:-5120}"
 fi
 export SOTC_TEX_GATHER="${SOTC_TEX_GATHER:-0}"
+
+# Apply only after the launcher has validated the guard and writeback records.
+sotc_surface_parameters() {
+    local entries
+    unset SOTC_WRITEBACK_CAPTURE_ENTRIES SOTC_WRITEBACK_ACTIVE SOTC_SURFACE_CONSTANT_AUDIT
+    unset SOTC_SURFACE_ORIGINAL_CONSTANT_SLOT
+    case "${SOTC_PARAMETER_BINDING:-}" in
+        '') return 0 ;;
+        original|snapshot) ;;
+        *) echo 'Choose original or snapshot for SOTC_PARAMETER_BINDING.' >&2; return 24 ;;
+    esac
+    if [[ "${SOTC_SURFACE_MODE:-}" != both || "${SOTC_SURFACE_INPUTS:-}" != '11:90:12;12:91:12;14:256:0' ]]; then
+        echo 'Parameter capture requires paired outputs and the reviewed input layout.' >&2
+        return 24
+    fi
+    entries=$(python3 tools/surface_writeback.py --capture-entries) || return 24
+    export SOTC_WRITEBACK_CAPTURE_ENTRIES="$entries" SOTC_WRITEBACK_ACTIVE=1
+    export SOTC_SURFACE_CONSTANT_AUDIT=1 SOTC_FRAGMENT_GATHER=1 SOTC_GEOMETRY_MARK=1
+    export SOTC_PARAMETER_BINDING SOTC_SURFACE_INPUTS
+    if [[ "$SOTC_PARAMETER_BINDING" == original ]]; then
+        export SOTC_SURFACE_ORIGINAL_CONSTANT_SLOT=14
+    fi
+    unset BB_IMAGE_SYNC_LOG BB_IMAGE_UPLOAD_HASH_STATS
+    export BB_IMAGE_UPLOAD_BASELINE=0
+    printf 'Sampled parameter binding %s\n' "$SOTC_PARAMETER_BINDING"
+}
