@@ -10,6 +10,11 @@ Entertainment. All trademarks belong to their respective owners.
 Stray geometry, incomplete rendering and memory exhaustion remain possible.
 Save persistence is still experimental.
 
+The December 22 [temple profiles](docs/TEMPLE.md) bound particle writes,
+restore indexed curve reads for four recognized shaders and measure frame
+pacing. Profile 22h removes the extra GPU progress probes used by 22g.
+The downloadable build predates these changes.
+
 The December 20 source update adds [sampled parameter snapshots](docs/GEOMETRY.md)
 and separates invalid compute output from changes during transfer. In a private
 M1 run the tester defeated the first colossus and reported a smooth statue

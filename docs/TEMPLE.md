@@ -3,6 +3,49 @@
 These options require a source build on Apple Silicon. The November binary
 release does not include them. Follow the [build guide](BUILD.md) first.
 
+## December 22 temple profiles
+
+Build the updated source before trying either profile. Start with a cold
+application cache to compare the same route through the first colossus.
+Each command starts a separate run. Keep the temple sequence playing.
+
+```sh
+SOTC_IDOL_PROFILE=22h SOTC_SHADER_SEED=cold SOTC_RUN_SECONDS=1800 bash run.sh
+SOTC_IDOL_PROFILE=22g SOTC_SHADER_SEED=cold SOTC_RUN_SECONDS=1800 bash run.sh
+```
+
+Both profiles keep two submissions in flight, a 120-second watchdog and a
+600-second background archive interval. Only 22g enables detailed CPU submission
+records and Metal progress signals. These signals can affect timing. Omit
+`SOTC_SHADER_SEED=cold` for automatic reuse of an independently copied compatible
+cache. Short sessions can end before a new archive is written.
+
+The renderer bounds particle output by the remaining capacity of each
+recognized kernel. For four matching compute modules, a checked portable
+resource-table walker copies the curve keys and the selected component.
+The Metal shader uses the broadcast relative displacement to read each
+key. Unknown layouts retain the prior read path. The profiles also enable
+on-demand pool imports and tightly packed linear 2D/3D transfers. Finite
+geometry capture requires the private guard and input records described in
+[geometry diagnostics](GEOMETRY.md). They are optional and are not distributed.
+
+In the private run directory, inspect these reports.
+
+- `frame-pacing.json` measures changes between adjacent frame intervals
+  and counts frames longer than 250 ms per minute after the first 30 seconds.
+- `gpu-wait.json` records watchdog events, archive writes and any retained
+  progress evidence. An operation next to a missing signal does not identify
+  the cause of the delay.
+- `idol-curve.json`, `idol-bounds.json` and `idol-trace.json` record matched
+  shader tables, conversion inputs, loop counts and dispatch coverage.
+
+The local M1 22g trial ended normally after 867 seconds. All 390 sampled
+dispatches used the four recognized curve variants, with zero extreme
+totals and zero unsafe conversions. The owner reported uneven motion.
+The prior stall coincided with an archive write, but its cause is unknown.
+The public adaptation uses the pinned renderer's explicit staging buffer
+interface. Its gameplay and the performance impact of 22h are unverified.
+
 ## Compute timing
 
 Use the same route through the first colossus and the return to the temple

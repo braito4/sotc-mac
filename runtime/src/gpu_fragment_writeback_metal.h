@@ -124,6 +124,10 @@ class Scope {
         return records;
     }
 public:
+    const std::string& TracePath() const {
+        static const std::string empty;
+        return capture && sources_bound && !outputs.empty() ? capture_base : empty;
+    }
     Scope(const Scope&)=delete;Scope& operator=(const Scope&)=delete;
     ~Scope(){RestoreInputs();for(auto& out:outputs)if(out.target)*out.target=out.original;}
     template<class Owned,class Commit>

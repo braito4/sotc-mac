@@ -29,3 +29,19 @@ sotc_surface_parameters() {
     export BB_IMAGE_UPLOAD_BASELINE=0
     printf 'Sampled parameter binding %s\n' "$SOTC_PARAMETER_BINDING"
 }
+
+# Use the same renderer and archive policy for both runs. Only 22g requests
+# the per-command submission journal and per-encoder Metal signal markers.
+sotc_idol_profile() {
+    case "${SOTC_IDOL_PROFILE:-}" in
+        '') return 0 ;;
+        22g) export SOTC_GPU_SUBMIT_TRACE=1 SOTC_GPU_ENCODER_PROGRESS=1 ;;
+        22h) export SOTC_GPU_SUBMIT_TRACE=0 SOTC_GPU_ENCODER_PROGRESS=0 ;;
+        *) echo 'Choose 22g or 22h for SOTC_IDOL_PROFILE.' >&2; return 24 ;;
+    esac
+    export SOTC_IDOL_PROFILE SOTC_IDOL_TRACE=1 SOTC_ISOLATE_COMPUTE=1
+    export SOTC_LINEAR_VOLUME=1 SOTC_POOL_REGIONS=1 SOTC_ARCHIVE_WRITE_SECONDS=600
+    export SOTC_FINITE_TRACE=1 SOTC_GPU_WATCHDOG_SECONDS=120 SOTC_SUPERVISOR_HEARTBEAT=1
+    printf 'Temple profile %s, archive interval 600 s, GPU progress markers %s\n' \
+        "$SOTC_IDOL_PROFILE" "$SOTC_GPU_ENCODER_PROGRESS"
+}

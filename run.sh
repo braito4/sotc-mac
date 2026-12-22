@@ -12,10 +12,12 @@ mkdir -p work logs
 sotc_state=$(mktemp -d "$sotc_root/work/game-state-XXXXXX")
 source tools/runtime-settings.sh
 source tools/reference-render-settings.sh
+sotc_idol_profile
 if [[ "${SOTC_ISOLATE_COMPUTE:-0}" == 1 ]]; then export SOTC_TEMPLE=1; fi
 if [[ "${SOTC_TEMPLE:-0}" == 1 ]]; then
     export SOTC_GEOMETRY_MARK=1 SOTC_ENCODER_TIMES=1 SOTC_METAL_TIMING=1
     export BB_IMAGE_SYNC_LOG=1 BB_IMAGE_ALIAS_PROBE=1
+    if [[ -n "${SOTC_IDOL_PROFILE:-}" ]]; then unset BB_IMAGE_SYNC_LOG BB_IMAGE_UPLOAD_HASH_STATS; fi
 fi
 if [[ "${SOTC_SAVE_TRIAL:-0}" == 1 ]]; then
     if ! python3 -c 'import json, sys; sys.exit(json.load(open("work/host-build.json"))["options"].get("SOTC_SAVE_TRIAL") != "1")'; then
@@ -41,7 +43,9 @@ sotc_surface_parameters
 sotc_renderer="$sotc_root/work/gpu-build-994846bb7bb5/libbbgpu.dylib"
 sotc_image="$sotc_root/work/sotc-graphics-arm64/boot-linked.bin"
 if [[ "${SOTC_REUSE_SHADER_CACHE:-1}" == 1 ]]; then
-    python3 tools/reuse_shader_cache.py --state "$sotc_state" --library "$sotc_renderer" --image "$sotc_image"
+    python3 tools/reuse_shader_cache.py --state "$sotc_state" --library "$sotc_renderer" --image "$sotc_image" \
+        > "$sotc_state/cache-start.log"
+    cat "$sotc_state/cache-start.log"
 fi
 export SOTC_DIAGNOSTIC_SECONDS="${SOTC_RUN_SECONDS:-180}" SOTC_GPU_UTILIZATION=1
 sotc_log="$sotc_root/logs/game-$(date -u +%Y%m%dT%H%M%SZ).log"
@@ -70,6 +74,9 @@ fi
 if [[ -n "${SOTC_PARAMETER_BINDING:-}" ]]; then
     python3 tools/analyze_surface_inputs.py "$SOTC_SCATTER_GUARD_DIR" --output-slot 13 \
         --output "$sotc_state/surface-input-summary.json" || echo 'Surface analysis incomplete.' >&2
+fi
+if [[ -n "${SOTC_IDOL_PROFILE:-}" ]]; then
+    python3 tools/analyze_temple_run.py "$sotc_state" "$sotc_status" || echo 'Temple analysis incomplete.' >&2
 fi
 if [[ "$sotc_status" != 0 ]]; then exit "$sotc_status"; fi
 if [[ "${SOTC_REUSE_SHADER_CACHE:-1}" == 1 ]]; then
