@@ -3,6 +3,45 @@
 These options require a source build on Apple Silicon. The November binary
 release does not include them. Follow the [build guide](BUILD.md) first.
 
+## December 25 texture and synchronization trials
+
+Rebuild once with the updated source. Run each comparison separately.
+
+```sh
+bash build.sh
+SOTC_IDOL_PROFILE=22i SOTC_SHADER_SEED=cold SOTC_RUN_SECONDS=1800 bash run.sh
+SOTC_IDOL_PROFILE=22j SOTC_RUN_SECONDS=1800 bash run.sh
+```
+
+22i extends 22h with bounded checks for writable ranges that overlap sampled
+images. A partial write cannot replace a GPU-owned render target. The
+`texture-overlap.json` report lists sampled decisions and upload requests.
+A binding describes a potential write. It does not identify a corrupt pixel.
+
+22j also waits for a submitted frame's render tick before the presentation
+thread can recycle the frame. Physical scanout remains unmeasured. Scalar
+compute releases and interrupts use the GPU completion queue. A pending
+interrupt can trigger a submission. GDS copies retain the recorder path.
+The design draws on [armGT release ordering](https://github.com/0xbiel/armGT/commit/6c5c959c86a956d76ba306c0fd190d210b09759d)
+and [shader preparation](https://github.com/0xbiel/armGT/blob/732f14caf1310b65cd62e53378266d3cc7c8d4ff/metal-backend/src/metal_shader_preparation.mm).
+
+With automatic cache selection, 22j prefers a complete compatible cache.
+When the Metal archive is missing it can instead stage a single completed
+shader database and translated Metal sources. Both profiles use the same
+public renderer binary. The game image, renderer digest, system and shader
+settings must match. A rebuild may require a cold start. The private
+`ordered.json` report separates the cache source from the pipeline count
+accepted by the renderer. It also includes sampled waits, queued interrupts
+and slow compilation events. Queue counters do not verify delivery.
+
+Press F8 on a clean frame and F9 when the defect appears. On the M1 test
+route, a development build loaded 2,058 of 2,059 pipeline keys in 1.76 s.
+The game spent another 126 s initializing. The cause of that delay remains
+open. After the first 30 s, the 22j run had three intervals over 500 ms
+compared with seven in 22i. The runs used different scenes and cache states.
+The marked frame still showed colored noise and black regions. No individual
+change has been established as the cause of the timing difference.
+
 ## December 22 temple profiles
 
 Build the updated source before trying either profile. Start with a cold

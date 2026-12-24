@@ -33,8 +33,8 @@ def identity(library, image, env):
                 toggles=digest(env['BB_TOGGLE_FILE']) if env.get('BB_TOGGLE_FILE') else None)
 
 
-def metal_inventory(cache):
-    """Rank complete snapshots for the December Metal renderer, never merge permutations."""
+def metal_inventory(cache, *, recipes_only=False):
+    """Validate a whole database. Normal warm trials also require a Metal archive."""
     db = cache / 'CUSA08809-arm64-srt'
     metal = cache / 'metal-shadow'
     profile = db / 'profile.bin'
@@ -43,7 +43,7 @@ def metal_inventory(cache):
         raise ValueError('Linked shader cache')
     if profile.stat().st_size != 88 or profile.read_bytes()[:16] != struct.pack('<4I', 0x42425043, 34, 11, 8):
         raise ValueError('Unexpected shader profile')
-    if (not archive.is_file() or archive.stat().st_size < 32 or
+    if not recipes_only and (not archive.is_file() or archive.stat().st_size < 32 or
             (metal / 'pipelines.binaryarchive.loading').exists()):
         raise ValueError('Missing or interrupted Metal archive')
     with os.scandir(db) as files:
@@ -102,7 +102,44 @@ def copy_snapshot(cache, staged):
     return 'copy'
 
 
-def prepare(state, expected, policy='normal'):
+def recipe_snapshot(cache, staged):
+    """Keep one shader database and text translations. Never carry driver binaries across builds."""
+    db = 'CUSA08809-arm64-srt'
+    metal = 'metal-shadow'
+    keys, shaders = metal_inventory(cache, recipes_only=True)
+    names = {db: {'.key', '.meta', '.spv'}, metal: {'.metal'}}
+    staged.mkdir()
+    for folder, suffixes in names.items():
+        src = cache / folder
+        if not src.is_dir() or src.is_symlink():
+            raise ValueError('Missing shader directory')
+        # Exclude incomplete driver archives and transient libraries before
+        # staging. They can dwarf the portable inputs on a failed archive write.
+        keep = set()
+        skip = set()
+        for f in src.iterdir():
+            if f.is_symlink() or not f.is_file():
+                raise ValueError('Unexpected shader entry')
+            if f.suffix in suffixes or (folder == db and f.name == 'profile.bin'):
+                keep.add(f.name)
+            else:
+                skip.add(f.name)
+        target = staged / folder
+        if skip:
+            shutil.copytree(src, target, symlinks=True, ignore=lambda directory, files: set(files) - keep)
+        else:
+            copy_snapshot(src, target)
+        entries = list(target.iterdir())
+        if ({f.name for f in entries} != keep or
+                any(f.is_symlink() or not f.is_file() for f in entries)):
+            raise ValueError('Invalid staged shader entries')
+    if (keys, shaders) != metal_inventory(staged, recipes_only=True):
+        raise ValueError('Incomplete recipe copy')
+    verify_headers(staged)
+    return keys, shaders
+
+
+def prepare(state, expected, policy='normal', *, recipes=False):
     if policy not in ('normal', 'cold', 'best', 'auto'):
         raise ValueError('Unknown shader cache policy')
     start = time.monotonic()
@@ -121,6 +158,7 @@ def prepare(state, expected, policy='normal'):
     candidates = sorted((p for name in markers for p in state.parent.glob(pattern + '/' + name)
                          if not p.parent.is_symlink() and not p.is_symlink() and p.is_file()),
                         key=lambda p: p.stat().st_mtime, reverse=True)
+    recipe_candidates = candidates if recipes and policy == 'auto' else ()
     if ranked:
         candidates = ranked_snapshots(candidates, expected)
     for done in candidates:
@@ -163,6 +201,31 @@ def prepare(state, expected, policy='normal'):
             # A partial copy must never be considered a valid seed.
             if destination.exists() or destination.is_symlink():
                 raise
+    # A missing archive is common on short runs. Give the native WarmUp path
+    # a validated set of pipeline keys and shader inputs instead of loose blobs.
+    for done in recipe_candidates:
+        previous = done.parent
+        marker = previous / MARKER
+        cache = previous / 'cache'
+        try:
+            if previous == state or marker.is_symlink() or cache.is_symlink():
+                continue
+            identity_data = json.loads(marker.read_text())
+            if identity_data != expected:
+                continue
+            with tempfile.TemporaryDirectory(prefix='shader-recipes-', dir=state) as temp:
+                staged = Path(temp) / 'cache'
+                keys, shaders = recipe_snapshot(cache, staged)
+                if destination.exists() or destination.is_symlink():
+                    raise ValueError('Refusing to replace an existing run cache')
+                staged.rename(destination)
+            print(f'Shader cache: copied compatible completed run {previous.name}; recipes only')
+            print(f'Shader seed: keys={keys} shaders={shaders} method=recipes '
+                  f'prepare_ms={round((time.monotonic()-start)*1000)}')
+            return True
+        except (OSError, ValueError):
+            if destination.exists() or destination.is_symlink():
+                raise
     if policy == 'best':
         raise ValueError('No hay una caché Metal compatible y completa para la prueba en caliente.')
     print('Shader cache: cold run; no compatible completed cache available')
@@ -183,7 +246,9 @@ def main():
     else:
         if not args.library or not args.image:
             parser.error('--library and --image are required to prepare a cache')
-        prepare(args.state, identity(args.library, args.image, os.environ), policy)
+        expected = identity(args.library, args.image, os.environ)
+        recipes = policy == 'auto' and os.environ.get('SOTC_ORDERED_RECIPES') == '1'
+        prepare(args.state, expected, policy, recipes=recipes)
 
 
 if __name__ == '__main__':

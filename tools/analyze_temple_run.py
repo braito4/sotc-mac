@@ -1,5 +1,8 @@
 """Read only local diagnostic output once the game process has stopped."""
 import json
+import os
+from analyze_texture_overlap import save_overlap
+from analyze_ordered import save_ordered
 from pathlib import Path
 import sys
 
@@ -22,6 +25,11 @@ def summarize(run, status):
                 cache = 'copied'
     (run/'run.json').write_text(json.dumps(dict(cache=cache, returncode=status))+'\n')
     reports = [save_wait, save_idol, save_bounds, save_curve, save_pacing]
+    profile = os.environ.get('SOTC_IDOL_PROFILE')
+    if profile in ('22i', '22j'):
+        reports.append(save_overlap)
+    if profile == '22j':
+        reports.append(save_ordered)
     if (run/'scatter').is_dir():
         reports.append(save_finite)
     failed = []

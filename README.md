@@ -10,6 +10,12 @@ Entertainment. All trademarks belong to their respective owners.
 Stray geometry, incomplete rendering and memory exhaustion remain possible.
 Save persistence is still experimental.
 
+The December 25 [source update](docs/TEMPLE.md) adds two opt-in profiles.
+22i checks for overlapping texture writes. 22j adds render completion waits,
+ordered compute releases and automatic pipeline warmup. In a first-colossus
+trial, long frame intervals became less frequent. Dark patches and colored
+noise remained visible. Rebuild from source to try these profiles.
+
 The December 22 [temple profiles](docs/TEMPLE.md) bound particle writes,
 restore indexed curve reads for four recognized shaders and measure frame
 pacing. Profile 22h removes the extra GPU progress probes used by 22g.

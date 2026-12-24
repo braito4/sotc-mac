@@ -13,11 +13,12 @@
       "december08_previous": "54d510f2fa4a24c6b2de640f39372bbe88e99843db3f5468a3079ef1bab01395",
       "december18_previous": "54d510f2fa4a24c6b2de640f39372bbe88e99843db3f5468a3079ef1bab01395",
       "december19_previous": "54d510f2fa4a24c6b2de640f39372bbe88e99843db3f5468a3079ef1bab01395",
-      "december20_previous": "54d510f2fa4a24c6b2de640f39372bbe88e99843db3f5468a3079ef1bab01395"
+      "december20_previous": "54d510f2fa4a24c6b2de640f39372bbe88e99843db3f5468a3079ef1bab01395",
+      "december22_previous": "54d510f2fa4a24c6b2de640f39372bbe88e99843db3f5468a3079ef1bab01395"
     },
     "gpu/shadps4/core/libraries/videoout/driver.cpp": {
       "before": "bf5a2d88e7d5aed047b5e2a2b94364a7f4d2ef90b244a2ab1c71066d95085331",
-      "after": "9854bde6cc5addc355ff2598ad372b422c694eb889474282a595d367d80c413a",
+      "after": "11cc40baed3687b7a8c2f07c70beb074b19b35dd917f83a2fc346c0ff4c2febc",
       "buffer_previous": "9854bde6cc5addc355ff2598ad372b422c694eb889474282a595d367d80c413a",
       "reference_previous": "9854bde6cc5addc355ff2598ad372b422c694eb889474282a595d367d80c413a",
       "november22_previous": "9854bde6cc5addc355ff2598ad372b422c694eb889474282a595d367d80c413a",
@@ -25,7 +26,8 @@
       "december08_previous": "9854bde6cc5addc355ff2598ad372b422c694eb889474282a595d367d80c413a",
       "december18_previous": "9854bde6cc5addc355ff2598ad372b422c694eb889474282a595d367d80c413a",
       "december19_previous": "9854bde6cc5addc355ff2598ad372b422c694eb889474282a595d367d80c413a",
-      "december20_previous": "9854bde6cc5addc355ff2598ad372b422c694eb889474282a595d367d80c413a"
+      "december20_previous": "9854bde6cc5addc355ff2598ad372b422c694eb889474282a595d367d80c413a",
+      "december22_previous": "9854bde6cc5addc355ff2598ad372b422c694eb889474282a595d367d80c413a"
     },
     "gpu/shadps4/shader_recompiler/frontend/control_flow_graph.cpp": {
       "before": "88d7f695ad533f6ba53c3749b95c18c9688537099454439c9a56858dd7ff55ac",
@@ -37,7 +39,8 @@
       "december08_previous": "84db672b67f8f598888df14149654c10d89412fed6eaea78410d0ba7e0717104",
       "december18_previous": "84db672b67f8f598888df14149654c10d89412fed6eaea78410d0ba7e0717104",
       "december19_previous": "84db672b67f8f598888df14149654c10d89412fed6eaea78410d0ba7e0717104",
-      "december20_previous": "84db672b67f8f598888df14149654c10d89412fed6eaea78410d0ba7e0717104"
+      "december20_previous": "84db672b67f8f598888df14149654c10d89412fed6eaea78410d0ba7e0717104",
+      "december22_previous": "84db672b67f8f598888df14149654c10d89412fed6eaea78410d0ba7e0717104"
     },
     "gpu/shadps4/shader_recompiler/frontend/copy_shader.cpp": {
       "before": "e93ccc3ea86d2d4f4fe60d68ae0e31e761fc0d356fe78ea8e66a057efb1c4b84",
@@ -49,7 +52,8 @@
       "december08_previous": "2e678d73100dd6d2b3ce177fb8a71502a3a920509490f4fba9e9b24c22b2c386",
       "december18_previous": "2e678d73100dd6d2b3ce177fb8a71502a3a920509490f4fba9e9b24c22b2c386",
       "december19_previous": "2e678d73100dd6d2b3ce177fb8a71502a3a920509490f4fba9e9b24c22b2c386",
-      "december20_previous": "2e678d73100dd6d2b3ce177fb8a71502a3a920509490f4fba9e9b24c22b2c386"
+      "december20_previous": "2e678d73100dd6d2b3ce177fb8a71502a3a920509490f4fba9e9b24c22b2c386",
+      "december22_previous": "2e678d73100dd6d2b3ce177fb8a71502a3a920509490f4fba9e9b24c22b2c386"
     },
     "gpu/shadps4/shader_recompiler/frontend/decode.cpp": {
       "before": "2100a0f2211c60cd2c7703ae92455789a85a74bfbb24e42f3acd68ba6fde0e42",
@@ -61,7 +65,8 @@
       "december08_previous": "5e54f62db5ce8120ec8838a16aecbae2be20a831b54781cb5e972d94a9bea654",
       "december18_previous": "5e54f62db5ce8120ec8838a16aecbae2be20a831b54781cb5e972d94a9bea654",
       "december19_previous": "5e54f62db5ce8120ec8838a16aecbae2be20a831b54781cb5e972d94a9bea654",
-      "december20_previous": "5e54f62db5ce8120ec8838a16aecbae2be20a831b54781cb5e972d94a9bea654"
+      "december20_previous": "5e54f62db5ce8120ec8838a16aecbae2be20a831b54781cb5e972d94a9bea654",
+      "december22_previous": "5e54f62db5ce8120ec8838a16aecbae2be20a831b54781cb5e972d94a9bea654"
     },
     "gpu/shadps4/shader_recompiler/frontend/decode.h": {
       "before": "175108a9b89b4ddc96dde7578145b1c082e77ffb03f78dd43afca3a472666a3a",
@@ -73,7 +78,8 @@
       "december08_previous": "f0ac01df31bbeed41effeed3021476d133bff8d19d12f1b6db0fd059af15c0e0",
       "december18_previous": "f0ac01df31bbeed41effeed3021476d133bff8d19d12f1b6db0fd059af15c0e0",
       "december19_previous": "f0ac01df31bbeed41effeed3021476d133bff8d19d12f1b6db0fd059af15c0e0",
-      "december20_previous": "f0ac01df31bbeed41effeed3021476d133bff8d19d12f1b6db0fd059af15c0e0"
+      "december20_previous": "f0ac01df31bbeed41effeed3021476d133bff8d19d12f1b6db0fd059af15c0e0",
+      "december22_previous": "f0ac01df31bbeed41effeed3021476d133bff8d19d12f1b6db0fd059af15c0e0"
     },
     "gpu/shadps4/shader_recompiler/frontend/fetch_shader.cpp": {
       "before": "e990e2aae7195008a4a2e26eea95bb13328b29a0d010d2fba05ab4812f14457c",
@@ -85,7 +91,8 @@
       "december08_previous": "4b10c885d45d2b4c08fa707df78796d6c2b900e132e1ad867d755afbef3036f6",
       "december18_previous": "4b10c885d45d2b4c08fa707df78796d6c2b900e132e1ad867d755afbef3036f6",
       "december19_previous": "4b10c885d45d2b4c08fa707df78796d6c2b900e132e1ad867d755afbef3036f6",
-      "december20_previous": "4b10c885d45d2b4c08fa707df78796d6c2b900e132e1ad867d755afbef3036f6"
+      "december20_previous": "4b10c885d45d2b4c08fa707df78796d6c2b900e132e1ad867d755afbef3036f6",
+      "december22_previous": "4b10c885d45d2b4c08fa707df78796d6c2b900e132e1ad867d755afbef3036f6"
     },
     "gpu/shadps4/shader_recompiler/frontend/format.cpp": {
       "before": "6643fec4a63da01e37ad08f9df1816b4646e99409ada05875b2316c5c7371613",
@@ -97,7 +104,8 @@
       "december08_previous": "8674d3b6805882c9d9a4919daa5df48727ee4e7ccce46ca3a2ff640ffb7e1898",
       "december18_previous": "8674d3b6805882c9d9a4919daa5df48727ee4e7ccce46ca3a2ff640ffb7e1898",
       "december19_previous": "8674d3b6805882c9d9a4919daa5df48727ee4e7ccce46ca3a2ff640ffb7e1898",
-      "december20_previous": "8674d3b6805882c9d9a4919daa5df48727ee4e7ccce46ca3a2ff640ffb7e1898"
+      "december20_previous": "8674d3b6805882c9d9a4919daa5df48727ee4e7ccce46ca3a2ff640ffb7e1898",
+      "december22_previous": "8674d3b6805882c9d9a4919daa5df48727ee4e7ccce46ca3a2ff640ffb7e1898"
     },
     "gpu/shadps4/shader_recompiler/ir/passes/constant_propagation_pass.cpp": {
       "before": "042d734edf6f9b9d4b91b872fb62b3ab8d11234afdd2c2cd669314488eca34fc",
@@ -109,7 +117,8 @@
       "december08_previous": "842b38e584dedb256214fdb1774465a2e3d2316429d3d5368df3e370f813070b",
       "december18_previous": "842b38e584dedb256214fdb1774465a2e3d2316429d3d5368df3e370f813070b",
       "december19_previous": "842b38e584dedb256214fdb1774465a2e3d2316429d3d5368df3e370f813070b",
-      "december20_previous": "842b38e584dedb256214fdb1774465a2e3d2316429d3d5368df3e370f813070b"
+      "december20_previous": "842b38e584dedb256214fdb1774465a2e3d2316429d3d5368df3e370f813070b",
+      "december22_previous": "842b38e584dedb256214fdb1774465a2e3d2316429d3d5368df3e370f813070b"
     },
     "gpu/shadps4/shader_recompiler/ir/passes/flatten_extended_userdata_pass.cpp": {
       "before": "b8f16675db0811fbaf1cf26ca7e13750d06c4320bc0483f6b91f7c7b461a2f5b",
@@ -121,7 +130,8 @@
       "december08_previous": "ef6ba326996e44e27377692e75851a84fb246ec7c61ee5f78b3bca05967dcd2a",
       "december18_previous": "ef6ba326996e44e27377692e75851a84fb246ec7c61ee5f78b3bca05967dcd2a",
       "december19_previous": "ef6ba326996e44e27377692e75851a84fb246ec7c61ee5f78b3bca05967dcd2a",
-      "december20_previous": "ef6ba326996e44e27377692e75851a84fb246ec7c61ee5f78b3bca05967dcd2a"
+      "december20_previous": "ef6ba326996e44e27377692e75851a84fb246ec7c61ee5f78b3bca05967dcd2a",
+      "december22_previous": "ef6ba326996e44e27377692e75851a84fb246ec7c61ee5f78b3bca05967dcd2a"
     },
     "gpu/shadps4/shader_recompiler/ir/passes/lower_wave64_pass.cpp": {
       "before": "4e3c5bba7bb33be7af40dde9be84321354c909354accbf6c66ee2acd1dccf9cb",
@@ -133,7 +143,8 @@
       "december08_previous": "822969e4d4986ed04e4a86b5d85870a40433503e48f6388f4283a88142fbfc9a",
       "december18_previous": "822969e4d4986ed04e4a86b5d85870a40433503e48f6388f4283a88142fbfc9a",
       "december19_previous": "822969e4d4986ed04e4a86b5d85870a40433503e48f6388f4283a88142fbfc9a",
-      "december20_previous": "822969e4d4986ed04e4a86b5d85870a40433503e48f6388f4283a88142fbfc9a"
+      "december20_previous": "822969e4d4986ed04e4a86b5d85870a40433503e48f6388f4283a88142fbfc9a",
+      "december22_previous": "822969e4d4986ed04e4a86b5d85870a40433503e48f6388f4283a88142fbfc9a"
     },
     "gpu/shadps4/shader_recompiler/recompiler.cpp": {
       "before": "b5b89ef2f4e31571fd339e65a238ac6a0a831e593aa6a95d59204d6a2aa4bb52",
@@ -145,11 +156,12 @@
       "december08_previous": "3783002086e2dd9d24592e82ca75022ccf1ee80cb26722c707ec7bdb247c0ef0",
       "december18_previous": "3783002086e2dd9d24592e82ca75022ccf1ee80cb26722c707ec7bdb247c0ef0",
       "december19_previous": "3783002086e2dd9d24592e82ca75022ccf1ee80cb26722c707ec7bdb247c0ef0",
-      "december20_previous": "3783002086e2dd9d24592e82ca75022ccf1ee80cb26722c707ec7bdb247c0ef0"
+      "december20_previous": "3783002086e2dd9d24592e82ca75022ccf1ee80cb26722c707ec7bdb247c0ef0",
+      "december22_previous": "3783002086e2dd9d24592e82ca75022ccf1ee80cb26722c707ec7bdb247c0ef0"
     },
     "gpu/shadps4/video_core/amdgpu/liverpool.cpp": {
       "before": "d2e1a4b0b0eb6c64c99d319fa4bdfd9c2a99e54c89cd1811bfcc44e8abc84798",
-      "after": "65c422d36f8fee804670d4b9742c15466bc75536c35eb5bf9d77636979c7095a",
+      "after": "76b8505b3c7d6b3d76840778f8327602fcba704ea3d3b83c54ea6b9d166b2238",
       "buffer_previous": "8c7f709bfc93a314c7e33ab59c22a254cd6a5489c4c9b976a51b5be72bb77858",
       "reference_previous": "8c7f709bfc93a314c7e33ab59c22a254cd6a5489c4c9b976a51b5be72bb77858",
       "november22_previous": "8c7f709bfc93a314c7e33ab59c22a254cd6a5489c4c9b976a51b5be72bb77858",
@@ -157,7 +169,8 @@
       "december08_previous": "8c7f709bfc93a314c7e33ab59c22a254cd6a5489c4c9b976a51b5be72bb77858",
       "december18_previous": "65c422d36f8fee804670d4b9742c15466bc75536c35eb5bf9d77636979c7095a",
       "december19_previous": "65c422d36f8fee804670d4b9742c15466bc75536c35eb5bf9d77636979c7095a",
-      "december20_previous": "65c422d36f8fee804670d4b9742c15466bc75536c35eb5bf9d77636979c7095a"
+      "december20_previous": "65c422d36f8fee804670d4b9742c15466bc75536c35eb5bf9d77636979c7095a",
+      "december22_previous": "65c422d36f8fee804670d4b9742c15466bc75536c35eb5bf9d77636979c7095a"
     },
     "gpu/shadps4/video_core/amdgpu/liverpool.h": {
       "before": "8b75644f3c7d868376ae76c656eb18b462dfb0305d6d65081cfeec1cf2437c8e",
@@ -169,7 +182,8 @@
       "december08_previous": "92955814f3f582ca9a7c4cb772c3165c54b6e2660af70a89d14f0eeea2aecb23",
       "december18_previous": "92955814f3f582ca9a7c4cb772c3165c54b6e2660af70a89d14f0eeea2aecb23",
       "december19_previous": "92955814f3f582ca9a7c4cb772c3165c54b6e2660af70a89d14f0eeea2aecb23",
-      "december20_previous": "92955814f3f582ca9a7c4cb772c3165c54b6e2660af70a89d14f0eeea2aecb23"
+      "december20_previous": "92955814f3f582ca9a7c4cb772c3165c54b6e2660af70a89d14f0eeea2aecb23",
+      "december22_previous": "92955814f3f582ca9a7c4cb772c3165c54b6e2660af70a89d14f0eeea2aecb23"
     },
     "gpu/shadps4/video_core/buffer_cache/buffer_cache.cpp": {
       "before": "afc4b8bdf03cc68f1c4eea30bd8bd718dbefbe9a71bd7535180f16536eef5149",
@@ -181,7 +195,8 @@
       "december08_previous": "659c4ce1ed3a327a087a07708b1c3eac95cd6d618d7d1bf2d21162bb06050754",
       "december18_previous": "659c4ce1ed3a327a087a07708b1c3eac95cd6d618d7d1bf2d21162bb06050754",
       "december19_previous": "659c4ce1ed3a327a087a07708b1c3eac95cd6d618d7d1bf2d21162bb06050754",
-      "december20_previous": "659c4ce1ed3a327a087a07708b1c3eac95cd6d618d7d1bf2d21162bb06050754"
+      "december20_previous": "659c4ce1ed3a327a087a07708b1c3eac95cd6d618d7d1bf2d21162bb06050754",
+      "december22_previous": "44955f00442745ab38b84c452af75b0d14afa67d8a704407c54e6d2d6f50b43b"
     },
     "gpu/shadps4/video_core/buffer_cache/buffer_cache.h": {
       "before": "c05c6e5523de477042a5bf1e99f564fae9be642194b671c154e76e0db6d27979",
@@ -193,7 +208,8 @@
       "december08_previous": "e79d353cea169a0e2b2c124602960d985764ba11ca28c1b59f7f7ebfffefd8e2",
       "december18_previous": "e79d353cea169a0e2b2c124602960d985764ba11ca28c1b59f7f7ebfffefd8e2",
       "december19_previous": "e79d353cea169a0e2b2c124602960d985764ba11ca28c1b59f7f7ebfffefd8e2",
-      "december20_previous": "e79d353cea169a0e2b2c124602960d985764ba11ca28c1b59f7f7ebfffefd8e2"
+      "december20_previous": "e79d353cea169a0e2b2c124602960d985764ba11ca28c1b59f7f7ebfffefd8e2",
+      "december22_previous": "e79d353cea169a0e2b2c124602960d985764ba11ca28c1b59f7f7ebfffefd8e2"
     },
     "gpu/shadps4/video_core/renderer_metal/mtl_frame.h": {
       "before": "664d04a1cde28e54e04ebe92a94fdcdb4c255656574fb411289ef7eea021cc1f",
@@ -205,7 +221,8 @@
       "december08_previous": "dfa38eed767fc2b6e3b73a9a9cb97aa30ae5491a6887bdf1658102ea38b20f3d",
       "december18_previous": "dfa38eed767fc2b6e3b73a9a9cb97aa30ae5491a6887bdf1658102ea38b20f3d",
       "december19_previous": "dfa38eed767fc2b6e3b73a9a9cb97aa30ae5491a6887bdf1658102ea38b20f3d",
-      "december20_previous": "dfa38eed767fc2b6e3b73a9a9cb97aa30ae5491a6887bdf1658102ea38b20f3d"
+      "december20_previous": "dfa38eed767fc2b6e3b73a9a9cb97aa30ae5491a6887bdf1658102ea38b20f3d",
+      "december22_previous": "dfa38eed767fc2b6e3b73a9a9cb97aa30ae5491a6887bdf1658102ea38b20f3d"
     },
     "gpu/shadps4/video_core/renderer_metal/mtl_frame.mm": {
       "before": "0bb4c04712dfcde943c8f80d8f9fab1f45276e1cbc8f80d2233b054952378e04",
@@ -217,7 +234,8 @@
       "december08_previous": "c5b540afb938fa3afa2fccf74f2f426a7f19222fce1779190ff89c1f1e3679fc",
       "december18_previous": "c6be88a65225b08c55497ec225bf192c1c5b435bc1592f754421cd2a375290bf",
       "december19_previous": "d63586d29bb7be277f593eb16310aba869e80aab05ae3b50b125a22ba86ea44d",
-      "december20_previous": "585fc0118bd958e9bbb21ad5fca8ef393ca1797c294e71545fabb81308148590"
+      "december20_previous": "585fc0118bd958e9bbb21ad5fca8ef393ca1797c294e71545fabb81308148590",
+      "december22_previous": "1bb2dc3e63f5d07bcb539d15c5ee31f3a198865e97e2f060170d369a29731ced"
     },
     "gpu/shadps4/video_core/renderer_metal/mtl_vk_layer.mm": {
       "before": "019a2a95fa17244afbe929df235f1933f49c4eb08e1b1cf54a6b18bf9377aab3",
@@ -229,7 +247,8 @@
       "december08_previous": "041164fa11ad5775291bc2603fa256d7469e0f4c17213fc23f54daea947cb6ca",
       "december18_previous": "041164fa11ad5775291bc2603fa256d7469e0f4c17213fc23f54daea947cb6ca",
       "december19_previous": "041164fa11ad5775291bc2603fa256d7469e0f4c17213fc23f54daea947cb6ca",
-      "december20_previous": "041164fa11ad5775291bc2603fa256d7469e0f4c17213fc23f54daea947cb6ca"
+      "december20_previous": "041164fa11ad5775291bc2603fa256d7469e0f4c17213fc23f54daea947cb6ca",
+      "december22_previous": "041164fa11ad5775291bc2603fa256d7469e0f4c17213fc23f54daea947cb6ca"
     },
     "gpu/shadps4/video_core/renderer_vulkan/liverpool_to_vk.cpp": {
       "before": "eae3bbe9854c376ecf15e1ca0136fd8f4956d8f9b94f9bba1086bbe757c79b3a",
@@ -241,7 +260,8 @@
       "december08_previous": "e12c9c5309855f1b7e7e79add072539b738a295fd6b33428011ed99a8ff4abb4",
       "december18_previous": "e12c9c5309855f1b7e7e79add072539b738a295fd6b33428011ed99a8ff4abb4",
       "december19_previous": "e12c9c5309855f1b7e7e79add072539b738a295fd6b33428011ed99a8ff4abb4",
-      "december20_previous": "e12c9c5309855f1b7e7e79add072539b738a295fd6b33428011ed99a8ff4abb4"
+      "december20_previous": "e12c9c5309855f1b7e7e79add072539b738a295fd6b33428011ed99a8ff4abb4",
+      "december22_previous": "e12c9c5309855f1b7e7e79add072539b738a295fd6b33428011ed99a8ff4abb4"
     },
     "gpu/shadps4/video_core/renderer_vulkan/liverpool_to_vk.h": {
       "before": "d952ec78ba388db97bed2b94c52a2d8bc4062c0e44a116da42aa404dc012082a",
@@ -253,7 +273,8 @@
       "december08_previous": "056b41969c8cc8d4f2224eb049807eb4b9910b35e6ff4fe46394963c923f74e1",
       "december18_previous": "056b41969c8cc8d4f2224eb049807eb4b9910b35e6ff4fe46394963c923f74e1",
       "december19_previous": "056b41969c8cc8d4f2224eb049807eb4b9910b35e6ff4fe46394963c923f74e1",
-      "december20_previous": "056b41969c8cc8d4f2224eb049807eb4b9910b35e6ff4fe46394963c923f74e1"
+      "december20_previous": "056b41969c8cc8d4f2224eb049807eb4b9910b35e6ff4fe46394963c923f74e1",
+      "december22_previous": "056b41969c8cc8d4f2224eb049807eb4b9910b35e6ff4fe46394963c923f74e1"
     },
     "gpu/shadps4/video_core/renderer_vulkan/vk_backend_device.cpp": {
       "before": "aa6ccbb76aa67b50660b82b9aa2b48f0d01ed67e88176f0aece7740c24cdf266",
@@ -265,7 +286,8 @@
       "december08_previous": "ff99553584b12fa36ed0472410bacf5566e41bd40eb270717451c365a392990a",
       "december18_previous": "ff99553584b12fa36ed0472410bacf5566e41bd40eb270717451c365a392990a",
       "december19_previous": "ff99553584b12fa36ed0472410bacf5566e41bd40eb270717451c365a392990a",
-      "december20_previous": "ff99553584b12fa36ed0472410bacf5566e41bd40eb270717451c365a392990a"
+      "december20_previous": "ff99553584b12fa36ed0472410bacf5566e41bd40eb270717451c365a392990a",
+      "december22_previous": "ff99553584b12fa36ed0472410bacf5566e41bd40eb270717451c365a392990a"
     },
     "gpu/shadps4/video_core/renderer_vulkan/vk_backend_pipeline.cpp": {
       "before": "de67d8b1440c14d63745656b2d8bf3aeea081a13d44dc7cd63d868ad12e21715",
@@ -277,7 +299,8 @@
       "december08_previous": "f57c96e582bbe67eb894770eb36eeffb893c671a01df1a1555d7e020bf0c98a3",
       "december18_previous": "f57c96e582bbe67eb894770eb36eeffb893c671a01df1a1555d7e020bf0c98a3",
       "december19_previous": "f57c96e582bbe67eb894770eb36eeffb893c671a01df1a1555d7e020bf0c98a3",
-      "december20_previous": "f57c96e582bbe67eb894770eb36eeffb893c671a01df1a1555d7e020bf0c98a3"
+      "december20_previous": "f57c96e582bbe67eb894770eb36eeffb893c671a01df1a1555d7e020bf0c98a3",
+      "december22_previous": "f57c96e582bbe67eb894770eb36eeffb893c671a01df1a1555d7e020bf0c98a3"
     },
     "gpu/shadps4/video_core/renderer_vulkan/vk_graphics_pipeline.cpp": {
       "before": "377f831af68c876636df81e7917709ae33ef89e9425d9a59ca33dada9a26fe0e",
@@ -289,7 +312,8 @@
       "december08_previous": "6fcdd324bfef57325dc57af6bcb58bb06fe07d3175896609f137d62ed631e1e6",
       "december18_previous": "6fcdd324bfef57325dc57af6bcb58bb06fe07d3175896609f137d62ed631e1e6",
       "december19_previous": "6fcdd324bfef57325dc57af6bcb58bb06fe07d3175896609f137d62ed631e1e6",
-      "december20_previous": "6fcdd324bfef57325dc57af6bcb58bb06fe07d3175896609f137d62ed631e1e6"
+      "december20_previous": "6fcdd324bfef57325dc57af6bcb58bb06fe07d3175896609f137d62ed631e1e6",
+      "december22_previous": "6fcdd324bfef57325dc57af6bcb58bb06fe07d3175896609f137d62ed631e1e6"
     },
     "gpu/shadps4/video_core/renderer_vulkan/vk_pipeline_cache.cpp": {
       "before": "7e0dd3159b914869e237d0a3630f706fec526bbf6f76a7412ad98fba238ca0ea",
@@ -301,11 +325,12 @@
       "december08_previous": "af5e98351aed10757a34e60290dfac849c0c8aa169d05de266013c7631da9d18",
       "december18_previous": "af5e98351aed10757a34e60290dfac849c0c8aa169d05de266013c7631da9d18",
       "december19_previous": "af5e98351aed10757a34e60290dfac849c0c8aa169d05de266013c7631da9d18",
-      "december20_previous": "af5e98351aed10757a34e60290dfac849c0c8aa169d05de266013c7631da9d18"
+      "december20_previous": "af5e98351aed10757a34e60290dfac849c0c8aa169d05de266013c7631da9d18",
+      "december22_previous": "32e64c11e113a637148842ad7ede7c18ece496ddef11a5b1dcd187ff012122a4"
     },
     "gpu/shadps4/video_core/renderer_vulkan/vk_pipeline_serialization.cpp": {
       "before": "a803d75365eea02730bf9105e73b1b6f9ca723e4306d668b9d50f557fec5db9b",
-      "after": "2273b9e99e908f636c423d2e3fedd6c3a663621d9df75a866d787abd9f79108d",
+      "after": "caa9319f545b70cc8c9b3636696772545eb32d0bc50d7fc6042994c23f0cfdf2",
       "buffer_previous": "fa4355c56e2a2e769ca53168a2da07e41743b8dcadb8dc21c1858ec505b27845",
       "reference_previous": "fa4355c56e2a2e769ca53168a2da07e41743b8dcadb8dc21c1858ec505b27845",
       "november22_previous": "4d5b160eb48994ff2582fa1c31e9c96a5b8d3d8dabe66a3814cd9dd00781d025",
@@ -313,7 +338,8 @@
       "december08_previous": "2273b9e99e908f636c423d2e3fedd6c3a663621d9df75a866d787abd9f79108d",
       "december18_previous": "2273b9e99e908f636c423d2e3fedd6c3a663621d9df75a866d787abd9f79108d",
       "december19_previous": "2273b9e99e908f636c423d2e3fedd6c3a663621d9df75a866d787abd9f79108d",
-      "december20_previous": "2273b9e99e908f636c423d2e3fedd6c3a663621d9df75a866d787abd9f79108d"
+      "december20_previous": "2273b9e99e908f636c423d2e3fedd6c3a663621d9df75a866d787abd9f79108d",
+      "december22_previous": "2273b9e99e908f636c423d2e3fedd6c3a663621d9df75a866d787abd9f79108d"
     },
     "gpu/shadps4/video_core/renderer_vulkan/vk_presenter.cpp": {
       "before": "190a55a6b24dee45dc51bbf71a3701a518241bee43d3bc8bfcb909aee2512637",
@@ -325,7 +351,8 @@
       "december08_previous": "c424262ef7bd3a3fdf6acb655cab784de1ca6ece0c9d05a5839a3ba6b6a83d56",
       "december18_previous": "c424262ef7bd3a3fdf6acb655cab784de1ca6ece0c9d05a5839a3ba6b6a83d56",
       "december19_previous": "7d30b1c28d31eacbbd1919d6bf9f13107d57e7f252e5a83cbe417522d3d63ea7",
-      "december20_previous": "7d30b1c28d31eacbbd1919d6bf9f13107d57e7f252e5a83cbe417522d3d63ea7"
+      "december20_previous": "7d30b1c28d31eacbbd1919d6bf9f13107d57e7f252e5a83cbe417522d3d63ea7",
+      "december22_previous": "7d30b1c28d31eacbbd1919d6bf9f13107d57e7f252e5a83cbe417522d3d63ea7"
     },
     "gpu/shadps4/video_core/renderer_vulkan/vk_rasterizer.cpp": {
       "before": "e498b9afb0f46c295610268e1bb900684f1b9faf63c43e3d91b1fe2a59db7bc4",
@@ -337,7 +364,8 @@
       "december08_previous": "a4446eda93ed6dc8765219094999100c2035604ec08b540c3be060dd6718c0bf",
       "december18_previous": "988c917edd1810cba0f44494ac89a6629ad4c89b24c516017662f4eae9042f1d",
       "december19_previous": "988c917edd1810cba0f44494ac89a6629ad4c89b24c516017662f4eae9042f1d",
-      "december20_previous": "988c917edd1810cba0f44494ac89a6629ad4c89b24c516017662f4eae9042f1d"
+      "december20_previous": "988c917edd1810cba0f44494ac89a6629ad4c89b24c516017662f4eae9042f1d",
+      "december22_previous": "988c917edd1810cba0f44494ac89a6629ad4c89b24c516017662f4eae9042f1d"
     },
     "gpu/shadps4/video_core/renderer_vulkan/vk_rasterizer.h": {
       "before": "92386fb6734b01e379265274184284bea066aceaa9adb86b99abe5773e230346",
@@ -349,7 +377,8 @@
       "december08_previous": "4acd3ba9ae8918404c7d9982f32957970cbc409512b22c6aed52a09dadb286de",
       "december18_previous": "4acd3ba9ae8918404c7d9982f32957970cbc409512b22c6aed52a09dadb286de",
       "december19_previous": "4acd3ba9ae8918404c7d9982f32957970cbc409512b22c6aed52a09dadb286de",
-      "december20_previous": "4acd3ba9ae8918404c7d9982f32957970cbc409512b22c6aed52a09dadb286de"
+      "december20_previous": "4acd3ba9ae8918404c7d9982f32957970cbc409512b22c6aed52a09dadb286de",
+      "december22_previous": "4acd3ba9ae8918404c7d9982f32957970cbc409512b22c6aed52a09dadb286de"
     },
     "gpu/shadps4/video_core/renderer_vulkan/vk_resource_backend.cpp": {
       "before": "0df8473b41fd7b4e8f9080e4230ef6d884dc9ef1e62896d54b52c5ca4cd4c477",
@@ -361,7 +390,8 @@
       "december08_previous": "de82e944c726a16779a3a7e331056108634aef0a532e372eb8faaef1c982ecef",
       "december18_previous": "de82e944c726a16779a3a7e331056108634aef0a532e372eb8faaef1c982ecef",
       "december19_previous": "de82e944c726a16779a3a7e331056108634aef0a532e372eb8faaef1c982ecef",
-      "december20_previous": "de82e944c726a16779a3a7e331056108634aef0a532e372eb8faaef1c982ecef"
+      "december20_previous": "de82e944c726a16779a3a7e331056108634aef0a532e372eb8faaef1c982ecef",
+      "december22_previous": "de82e944c726a16779a3a7e331056108634aef0a532e372eb8faaef1c982ecef"
     },
     "gpu/shadps4/video_core/renderer_vulkan/vk_runtime.cpp": {
       "before": "ccc3b2c7db302b8174c36f1a9d25c4daec5163e9a87d1ed507f0e457092c2406",
@@ -373,7 +403,8 @@
       "december08_previous": "5e5fba25ead312dddf8d8c83d139ad7ba34a4a71f55c9f142faf3d4e66e328c7",
       "december18_previous": "5e5fba25ead312dddf8d8c83d139ad7ba34a4a71f55c9f142faf3d4e66e328c7",
       "december19_previous": "5e5fba25ead312dddf8d8c83d139ad7ba34a4a71f55c9f142faf3d4e66e328c7",
-      "december20_previous": "5e5fba25ead312dddf8d8c83d139ad7ba34a4a71f55c9f142faf3d4e66e328c7"
+      "december20_previous": "5e5fba25ead312dddf8d8c83d139ad7ba34a4a71f55c9f142faf3d4e66e328c7",
+      "december22_previous": "ccffc314f7b15230d04b07718637cee6e7c78e7cfdf4d3fb6fcd4d016f466223"
     },
     "gpu/shadps4/video_core/renderer_vulkan/vk_scene_resolution.cpp": {
       "before": "e14f850ae4c07c0278d14bd4c8cb7e5a32e5d36b8fec506a74f3e5b9e19fc293",
@@ -385,7 +416,8 @@
       "december08_previous": "e8880b2c72556a4d272240dfc4d8a3e1782ff1bb4172a205c4697260471b7543",
       "december18_previous": "e8880b2c72556a4d272240dfc4d8a3e1782ff1bb4172a205c4697260471b7543",
       "december19_previous": "e8880b2c72556a4d272240dfc4d8a3e1782ff1bb4172a205c4697260471b7543",
-      "december20_previous": "e8880b2c72556a4d272240dfc4d8a3e1782ff1bb4172a205c4697260471b7543"
+      "december20_previous": "e8880b2c72556a4d272240dfc4d8a3e1782ff1bb4172a205c4697260471b7543",
+      "december22_previous": "e8880b2c72556a4d272240dfc4d8a3e1782ff1bb4172a205c4697260471b7543"
     },
     "gpu/shadps4/video_core/renderer_vulkan/vk_scene_resolution.h": {
       "before": "d3d3319c30e2a3afe1137295a16be45a2a4f62e34143795206b4eb6b6a187861",
@@ -397,7 +429,8 @@
       "december08_previous": "217521e02dd9808529deea422a5f4de507e049e939f4914ac5da901b286448ae",
       "december18_previous": "217521e02dd9808529deea422a5f4de507e049e939f4914ac5da901b286448ae",
       "december19_previous": "217521e02dd9808529deea422a5f4de507e049e939f4914ac5da901b286448ae",
-      "december20_previous": "217521e02dd9808529deea422a5f4de507e049e939f4914ac5da901b286448ae"
+      "december20_previous": "217521e02dd9808529deea422a5f4de507e049e939f4914ac5da901b286448ae",
+      "december22_previous": "217521e02dd9808529deea422a5f4de507e049e939f4914ac5da901b286448ae"
     },
     "gpu/shadps4/video_core/renderer_vulkan/vk_scheduler.cpp": {
       "before": "711d2666bc5b87c5f51c4b0b4996ca5c695025aae2c34107352708cee52a9dd7",
@@ -409,7 +442,8 @@
       "december08_previous": "c45f637526fdc14996a62c06f3a1cd70365bebb6e572722c383290aed8023a17",
       "december18_previous": "c45f637526fdc14996a62c06f3a1cd70365bebb6e572722c383290aed8023a17",
       "december19_previous": "c45f637526fdc14996a62c06f3a1cd70365bebb6e572722c383290aed8023a17",
-      "december20_previous": "c45f637526fdc14996a62c06f3a1cd70365bebb6e572722c383290aed8023a17"
+      "december20_previous": "c45f637526fdc14996a62c06f3a1cd70365bebb6e572722c383290aed8023a17",
+      "december22_previous": "c45f637526fdc14996a62c06f3a1cd70365bebb6e572722c383290aed8023a17"
     },
     "gpu/shadps4/video_core/renderer_vulkan/vk_scheduler.h": {
       "before": "65b2f9c763fc35745813bc2b5a006e74fc174c7d71bf0c2c163a28d28b3f2498",
@@ -421,7 +455,8 @@
       "december08_previous": "a20f7acc2a3e006cbb4b42eb35d7b2e491d51a97a970f5da3bf683a824265608",
       "december18_previous": "a20f7acc2a3e006cbb4b42eb35d7b2e491d51a97a970f5da3bf683a824265608",
       "december19_previous": "a20f7acc2a3e006cbb4b42eb35d7b2e491d51a97a970f5da3bf683a824265608",
-      "december20_previous": "a20f7acc2a3e006cbb4b42eb35d7b2e491d51a97a970f5da3bf683a824265608"
+      "december20_previous": "a20f7acc2a3e006cbb4b42eb35d7b2e491d51a97a970f5da3bf683a824265608",
+      "december22_previous": "a20f7acc2a3e006cbb4b42eb35d7b2e491d51a97a970f5da3bf683a824265608"
     },
     "gpu/shadps4/video_core/renderer_vulkan/vk_shader_util.cpp": {
       "before": "bed50c41abd778bd3f18de9dc1293e63cc15f39879a7d391bd43017ed27279d7",
@@ -433,7 +468,8 @@
       "december08_previous": "ceac73560c18ccdd5d058c836186b730ba119acdc67720a0124b94bb458478ff",
       "december18_previous": "ceac73560c18ccdd5d058c836186b730ba119acdc67720a0124b94bb458478ff",
       "december19_previous": "ceac73560c18ccdd5d058c836186b730ba119acdc67720a0124b94bb458478ff",
-      "december20_previous": "ceac73560c18ccdd5d058c836186b730ba119acdc67720a0124b94bb458478ff"
+      "december20_previous": "ceac73560c18ccdd5d058c836186b730ba119acdc67720a0124b94bb458478ff",
+      "december22_previous": "ceac73560c18ccdd5d058c836186b730ba119acdc67720a0124b94bb458478ff"
     },
     "gpu/shadps4/video_core/renderer_vulkan/vk_shader_util.h": {
       "before": "cdefa2b9907a8581a1c29c1314a075a44d5924c37d1a2e94ea32cc94bfabfc0f",
@@ -445,7 +481,8 @@
       "december08_previous": "998a6b48f0f4cb51e95b19e82b7f40c9390ed10437f9f2b0fb0030f7f9564e58",
       "december18_previous": "998a6b48f0f4cb51e95b19e82b7f40c9390ed10437f9f2b0fb0030f7f9564e58",
       "december19_previous": "998a6b48f0f4cb51e95b19e82b7f40c9390ed10437f9f2b0fb0030f7f9564e58",
-      "december20_previous": "998a6b48f0f4cb51e95b19e82b7f40c9390ed10437f9f2b0fb0030f7f9564e58"
+      "december20_previous": "998a6b48f0f4cb51e95b19e82b7f40c9390ed10437f9f2b0fb0030f7f9564e58",
+      "december22_previous": "998a6b48f0f4cb51e95b19e82b7f40c9390ed10437f9f2b0fb0030f7f9564e58"
     },
     "gpu/shadps4/video_core/renderer_vulkan/vk_staging_buffer_pool.cpp": {
       "before": "60f0befa035c1d432ae29bff7b9aa7a6760f3b614ec557942ae4590e11fed63b",
@@ -457,7 +494,8 @@
       "december08_previous": "45bef1aefd3789b11498fc00708177c268718dc5a8e6860085ff06dfe18fc164",
       "december18_previous": "45bef1aefd3789b11498fc00708177c268718dc5a8e6860085ff06dfe18fc164",
       "december19_previous": "45bef1aefd3789b11498fc00708177c268718dc5a8e6860085ff06dfe18fc164",
-      "december20_previous": "45bef1aefd3789b11498fc00708177c268718dc5a8e6860085ff06dfe18fc164"
+      "december20_previous": "45bef1aefd3789b11498fc00708177c268718dc5a8e6860085ff06dfe18fc164",
+      "december22_previous": "45bef1aefd3789b11498fc00708177c268718dc5a8e6860085ff06dfe18fc164"
     },
     "gpu/shadps4/video_core/renderer_vulkan/vk_staging_buffer_pool.h": {
       "before": "7dc2fdd02815e75b9e3e3aab95721ac34b0e7050b3d379275078685d09fdb39a",
@@ -469,7 +507,8 @@
       "december08_previous": "e180f78a4f38af2b773bcd536189cd4066c5654aeff4c5ca8b337634fb1d254f",
       "december18_previous": "e180f78a4f38af2b773bcd536189cd4066c5654aeff4c5ca8b337634fb1d254f",
       "december19_previous": "e180f78a4f38af2b773bcd536189cd4066c5654aeff4c5ca8b337634fb1d254f",
-      "december20_previous": "e180f78a4f38af2b773bcd536189cd4066c5654aeff4c5ca8b337634fb1d254f"
+      "december20_previous": "e180f78a4f38af2b773bcd536189cd4066c5654aeff4c5ca8b337634fb1d254f",
+      "december22_previous": "e180f78a4f38af2b773bcd536189cd4066c5654aeff4c5ca8b337634fb1d254f"
     },
     "gpu/shadps4/video_core/texture_cache/image.cpp": {
       "before": "d240cff1a81f2de094b905e27de845054b7ec6252059909fd66674d5de7879b2",
@@ -481,11 +520,12 @@
       "december08_previous": "e797d602a8a976407a4522fba16ac50b75d59a10c10c4c200853c6af8024ad76",
       "december18_previous": "e797d602a8a976407a4522fba16ac50b75d59a10c10c4c200853c6af8024ad76",
       "december19_previous": "e797d602a8a976407a4522fba16ac50b75d59a10c10c4c200853c6af8024ad76",
-      "december20_previous": "e797d602a8a976407a4522fba16ac50b75d59a10c10c4c200853c6af8024ad76"
+      "december20_previous": "e797d602a8a976407a4522fba16ac50b75d59a10c10c4c200853c6af8024ad76",
+      "december22_previous": "e797d602a8a976407a4522fba16ac50b75d59a10c10c4c200853c6af8024ad76"
     },
     "gpu/shadps4/video_core/texture_cache/texture_cache.cpp": {
       "before": "abc4e9ba00d6ac146bdf2bd42b475f07eb5fd7a33f1172e26295f1ecb5804acb",
-      "after": "0fc4ecdf0bedb637fc1d4ef50ae8453c9634a0ea81ab00c34cef1c37bef088fd",
+      "after": "585148e31931012f2490eeedd3c2595e7be2a70919b38d946ed3cfea2a8a2619",
       "buffer_previous": "fa0b3fb3aa216cc2c9aa8c8e9f9542e3f8b8de040357f8153e9d3f9b7781bb7c",
       "reference_previous": "fa0b3fb3aa216cc2c9aa8c8e9f9542e3f8b8de040357f8153e9d3f9b7781bb7c",
       "november22_previous": "70505e6b80ec5b253c621bb132e3bcabe7feec768e50b709057e3822ac354e6f",
@@ -493,7 +533,8 @@
       "december08_previous": "77e9a5e6c8903e65218bcc92836a28e9d4698871878bbbdebe64f95d17e1bae6",
       "december18_previous": "77e9a5e6c8903e65218bcc92836a28e9d4698871878bbbdebe64f95d17e1bae6",
       "december19_previous": "911f24c9ffa21ab94a292af07701e541fb1ef84108af7c53f786e0ab2b4816be",
-      "december20_previous": "911f24c9ffa21ab94a292af07701e541fb1ef84108af7c53f786e0ab2b4816be"
+      "december20_previous": "911f24c9ffa21ab94a292af07701e541fb1ef84108af7c53f786e0ab2b4816be",
+      "december22_previous": "0fc4ecdf0bedb637fc1d4ef50ae8453c9634a0ea81ab00c34cef1c37bef088fd"
     },
     "gpu/shim/bbport_free_check.cpp": {
       "before": "5ebe8fc3d1471bc05ca240e4b1cf47ee220389bce9d954d1cedd7c95665f044e",
@@ -505,7 +546,8 @@
       "december08_previous": "6127d893e105825c699776cc1b839f6a647e7e30e9f4ff9a3e2046b74a1b3755",
       "december18_previous": "6127d893e105825c699776cc1b839f6a647e7e30e9f4ff9a3e2046b74a1b3755",
       "december19_previous": "6127d893e105825c699776cc1b839f6a647e7e30e9f4ff9a3e2046b74a1b3755",
-      "december20_previous": "6127d893e105825c699776cc1b839f6a647e7e30e9f4ff9a3e2046b74a1b3755"
+      "december20_previous": "6127d893e105825c699776cc1b839f6a647e7e30e9f4ff9a3e2046b74a1b3755",
+      "december22_previous": "6127d893e105825c699776cc1b839f6a647e7e30e9f4ff9a3e2046b74a1b3755"
     },
     "gpu/shim/common/assert.cpp": {
       "before": "41e438bb962eff926c07e59596a70b0956b52e60dc0631d5757f6a36cdf9b3a6",
@@ -517,7 +559,8 @@
       "december08_previous": "2c2089cbdab883a56235d0b9b9cfcff2ab9c7c27c82d6a831b679f3863aac031",
       "december18_previous": "2c2089cbdab883a56235d0b9b9cfcff2ab9c7c27c82d6a831b679f3863aac031",
       "december19_previous": "2c2089cbdab883a56235d0b9b9cfcff2ab9c7c27c82d6a831b679f3863aac031",
-      "december20_previous": "2c2089cbdab883a56235d0b9b9cfcff2ab9c7c27c82d6a831b679f3863aac031"
+      "december20_previous": "2c2089cbdab883a56235d0b9b9cfcff2ab9c7c27c82d6a831b679f3863aac031",
+      "december22_previous": "2c2089cbdab883a56235d0b9b9cfcff2ab9c7c27c82d6a831b679f3863aac031"
     },
     "gpu/shadps4/video_core/renderer_metal/mtl_resources.mm": {
       "before": "6748ccddb71f79e718d3a0a0ac8f9db8383293f1c1bc78e241eee7eeb0f46766",
@@ -529,7 +572,8 @@
       "december08_previous": "b61c77b73d980353f0474986b7f1e0b8152a4d53ee7325a3c7b380818dc82776",
       "december18_previous": "b61c77b73d980353f0474986b7f1e0b8152a4d53ee7325a3c7b380818dc82776",
       "december19_previous": "b61c77b73d980353f0474986b7f1e0b8152a4d53ee7325a3c7b380818dc82776",
-      "december20_previous": "b61c77b73d980353f0474986b7f1e0b8152a4d53ee7325a3c7b380818dc82776"
+      "december20_previous": "b61c77b73d980353f0474986b7f1e0b8152a4d53ee7325a3c7b380818dc82776",
+      "december22_previous": "b61c77b73d980353f0474986b7f1e0b8152a4d53ee7325a3c7b380818dc82776"
     },
     "gpu/shadps4/video_core/texture_cache/tile_manager.cpp": {
       "before": "f780aa1c4a48f417f7d3ca3e026fcfdb4fa044fd80249fba2f40736ff9c9ba69",
@@ -541,7 +585,8 @@
       "december08_previous": "d4f56dbd9d47fc2ccb227362c5e4595572aa3cd71ed762ce00a1e41ad103aea4",
       "december18_previous": "d4f56dbd9d47fc2ccb227362c5e4595572aa3cd71ed762ce00a1e41ad103aea4",
       "december19_previous": "d4f56dbd9d47fc2ccb227362c5e4595572aa3cd71ed762ce00a1e41ad103aea4",
-      "december20_previous": "d4f56dbd9d47fc2ccb227362c5e4595572aa3cd71ed762ce00a1e41ad103aea4"
+      "december20_previous": "d4f56dbd9d47fc2ccb227362c5e4595572aa3cd71ed762ce00a1e41ad103aea4",
+      "december22_previous": "d4f56dbd9d47fc2ccb227362c5e4595572aa3cd71ed762ce00a1e41ad103aea4"
     },
     "gpu/shadps4/video_core/buffer_cache/buffer.cpp": {
       "before": "c1325fbf676b4299601ad80d78cda38c0ccaf8f0513d3c8cdd5f1ec1579a56c0",
@@ -553,11 +598,12 @@
       "december08_previous": "8e03d3dedbd70e2a17e567997baf76f3395cd87fdf9e6b19c14d85330c83bc1e",
       "december18_previous": "8e03d3dedbd70e2a17e567997baf76f3395cd87fdf9e6b19c14d85330c83bc1e",
       "december19_previous": "8e03d3dedbd70e2a17e567997baf76f3395cd87fdf9e6b19c14d85330c83bc1e",
-      "december20_previous": "8e03d3dedbd70e2a17e567997baf76f3395cd87fdf9e6b19c14d85330c83bc1e"
+      "december20_previous": "8e03d3dedbd70e2a17e567997baf76f3395cd87fdf9e6b19c14d85330c83bc1e",
+      "december22_previous": "8e03d3dedbd70e2a17e567997baf76f3395cd87fdf9e6b19c14d85330c83bc1e"
     },
     "gpu/shadps4/video_core/renderer_metal/mtl_shader.mm": {
       "before": "2c7ce9ca13b2f191a8f0eaf2f05c71fcbaf8c90ea01480625e336dbdaf6da656",
-      "after": "686cc6e2faa1753400b9a7274aaca66e559c3f43b77bfc857a0dbf1d59c5033d",
+      "after": "f0d6a2c9f897fcfe9dd11d818c5dc7f96b7c53a8baee3db7e59df378d4d83349",
       "buffer_previous": "2eab80b461f1bd9e66808b7a5083776e7f1d692cdbd5ee9b90458993e6d27c8f",
       "reference_previous": "2eab80b461f1bd9e66808b7a5083776e7f1d692cdbd5ee9b90458993e6d27c8f",
       "november22_previous": "2eab80b461f1bd9e66808b7a5083776e7f1d692cdbd5ee9b90458993e6d27c8f",
@@ -565,7 +611,8 @@
       "december08_previous": "2eab80b461f1bd9e66808b7a5083776e7f1d692cdbd5ee9b90458993e6d27c8f",
       "december18_previous": "2eab80b461f1bd9e66808b7a5083776e7f1d692cdbd5ee9b90458993e6d27c8f",
       "december19_previous": "2eab80b461f1bd9e66808b7a5083776e7f1d692cdbd5ee9b90458993e6d27c8f",
-      "december20_previous": "2eab80b461f1bd9e66808b7a5083776e7f1d692cdbd5ee9b90458993e6d27c8f"
+      "december20_previous": "2eab80b461f1bd9e66808b7a5083776e7f1d692cdbd5ee9b90458993e6d27c8f",
+      "december22_previous": "686cc6e2faa1753400b9a7274aaca66e559c3f43b77bfc857a0dbf1d59c5033d"
     },
     "gpu/shadps4/video_core/renderer_vulkan/vk_runtime.h": {
       "before": "0022f6d86ef06588ebf524fa399d99eb6fe3df3827013e42930f082a1d064a52",
@@ -577,7 +624,8 @@
       "december08_previous": "321d22bffbfa547969fafb08461f2a47cbbf41c0314a56e5d1144c67f000db21",
       "december18_previous": "321d22bffbfa547969fafb08461f2a47cbbf41c0314a56e5d1144c67f000db21",
       "december19_previous": "321d22bffbfa547969fafb08461f2a47cbbf41c0314a56e5d1144c67f000db21",
-      "december20_previous": "321d22bffbfa547969fafb08461f2a47cbbf41c0314a56e5d1144c67f000db21"
+      "december20_previous": "321d22bffbfa547969fafb08461f2a47cbbf41c0314a56e5d1144c67f000db21",
+      "december22_previous": "321d22bffbfa547969fafb08461f2a47cbbf41c0314a56e5d1144c67f000db21"
     },
     "gpu/shadps4/video_core/renderer_backend/resource.h": {
       "before": "408ffd0721f1b8cebe4a00898fa0b15a8fb25e337c7a4da8a3de449b2222216f",
@@ -589,7 +637,8 @@
       "december08_previous": "408ffd0721f1b8cebe4a00898fa0b15a8fb25e337c7a4da8a3de449b2222216f",
       "december18_previous": "408ffd0721f1b8cebe4a00898fa0b15a8fb25e337c7a4da8a3de449b2222216f",
       "december19_previous": "408ffd0721f1b8cebe4a00898fa0b15a8fb25e337c7a4da8a3de449b2222216f",
-      "december20_previous": "408ffd0721f1b8cebe4a00898fa0b15a8fb25e337c7a4da8a3de449b2222216f"
+      "december20_previous": "408ffd0721f1b8cebe4a00898fa0b15a8fb25e337c7a4da8a3de449b2222216f",
+      "december22_previous": "408ffd0721f1b8cebe4a00898fa0b15a8fb25e337c7a4da8a3de449b2222216f"
     },
     "gpu/shadps4/video_core/renderer_metal/mtl_vk_caps.mm": {
       "before": "dde26d0a28272980bb9e196e14c957880b6c07920fbde81663b3f51c4b76f98b",
@@ -601,7 +650,8 @@
       "december08_previous": "dde26d0a28272980bb9e196e14c957880b6c07920fbde81663b3f51c4b76f98b",
       "december18_previous": "dde26d0a28272980bb9e196e14c957880b6c07920fbde81663b3f51c4b76f98b",
       "december19_previous": "dde26d0a28272980bb9e196e14c957880b6c07920fbde81663b3f51c4b76f98b",
-      "december20_previous": "dde26d0a28272980bb9e196e14c957880b6c07920fbde81663b3f51c4b76f98b"
+      "december20_previous": "dde26d0a28272980bb9e196e14c957880b6c07920fbde81663b3f51c4b76f98b",
+      "december22_previous": "dde26d0a28272980bb9e196e14c957880b6c07920fbde81663b3f51c4b76f98b"
     },
     "gpu/shadps4/video_core/texture_cache/texture_cache.h": {
       "before": "6cac66fc5041debbd84465b7149af85b01f85ae98249296cf890ae44d1294830",
@@ -613,7 +663,8 @@
       "december08_previous": "19999a2f09a9ba4f324ca4199b8ad94d31f89fbfa26163c100589934fdde46b2",
       "december18_previous": "19999a2f09a9ba4f324ca4199b8ad94d31f89fbfa26163c100589934fdde46b2",
       "december19_previous": "19999a2f09a9ba4f324ca4199b8ad94d31f89fbfa26163c100589934fdde46b2",
-      "december20_previous": "19999a2f09a9ba4f324ca4199b8ad94d31f89fbfa26163c100589934fdde46b2"
+      "december20_previous": "19999a2f09a9ba4f324ca4199b8ad94d31f89fbfa26163c100589934fdde46b2",
+      "december22_previous": "19999a2f09a9ba4f324ca4199b8ad94d31f89fbfa26163c100589934fdde46b2"
     },
     "gpu/shadps4/video_core/texture_cache/types.h": {
       "before": "34fcf9fa1811e552e9154366483eed0ebcf7b748865f87652449eea98bc7f113",
@@ -625,7 +676,8 @@
       "december08_previous": "e87d574392ac1e8ee6db2e13e7dca04cac25f8686e74d6f10f8fad09927d23b3",
       "december18_previous": "e87d574392ac1e8ee6db2e13e7dca04cac25f8686e74d6f10f8fad09927d23b3",
       "december19_previous": "e87d574392ac1e8ee6db2e13e7dca04cac25f8686e74d6f10f8fad09927d23b3",
-      "december20_previous": "e87d574392ac1e8ee6db2e13e7dca04cac25f8686e74d6f10f8fad09927d23b3"
+      "december20_previous": "e87d574392ac1e8ee6db2e13e7dca04cac25f8686e74d6f10f8fad09927d23b3",
+      "december22_previous": "e87d574392ac1e8ee6db2e13e7dca04cac25f8686e74d6f10f8fad09927d23b3"
     },
     "gpu/shadps4/common/lru_cache.h": {
       "before": "487e9f8f4c6708e346f2393023382ddb19d75219b87fdd56c9c9170b33e19a57",
@@ -637,7 +689,8 @@
       "december08_previous": "67c6689c7c096bc7d208229ced24414e113d3cc46362169abd0d63caed32b2cb",
       "december18_previous": "67c6689c7c096bc7d208229ced24414e113d3cc46362169abd0d63caed32b2cb",
       "december19_previous": "67c6689c7c096bc7d208229ced24414e113d3cc46362169abd0d63caed32b2cb",
-      "december20_previous": "67c6689c7c096bc7d208229ced24414e113d3cc46362169abd0d63caed32b2cb"
+      "december20_previous": "67c6689c7c096bc7d208229ced24414e113d3cc46362169abd0d63caed32b2cb",
+      "december22_previous": "67c6689c7c096bc7d208229ced24414e113d3cc46362169abd0d63caed32b2cb"
     },
     "gpu/shim/bbport_threads.h": {
       "before": "14ac023150f805322206a8f96c4deff0e5cbe7d2d41e9b9cb167e57458f96b89",
@@ -649,19 +702,21 @@
       "december08_previous": "5145b5dee6a87a2f0c0047dedc8b719c77f3815213bb7e0cdd3008f1348fab48",
       "december18_previous": "5145b5dee6a87a2f0c0047dedc8b719c77f3815213bb7e0cdd3008f1348fab48",
       "december19_previous": "5145b5dee6a87a2f0c0047dedc8b719c77f3815213bb7e0cdd3008f1348fab48",
-      "december20_previous": "5145b5dee6a87a2f0c0047dedc8b719c77f3815213bb7e0cdd3008f1348fab48"
+      "december20_previous": "5145b5dee6a87a2f0c0047dedc8b719c77f3815213bb7e0cdd3008f1348fab48",
+      "december22_previous": "5145b5dee6a87a2f0c0047dedc8b719c77f3815213bb7e0cdd3008f1348fab48"
     },
     "gpu/shadps4/video_core/renderer_metal/mtl_pso_cache.mm": {
       "before": "02e78440402ccc76b706678cd6d779094f926f7d04fbc3f572746a13548d63de",
       "buffer_previous": "02e78440402ccc76b706678cd6d779094f926f7d04fbc3f572746a13548d63de",
-      "after": "bf38ad30628d7737202b7e1162617b6adbc0b356d2f5f5ac998bd0c0981eea56",
+      "after": "974b4dcad5f175ca0f7507eed28a310b2d7ee74be6b4cc62309b730522aad659",
       "reference_previous": "39e6360d06c01aad262b71a309357bbffa2fb5efe8ce6c9a906ec29c93ae06d5",
       "november22_previous": "39e6360d06c01aad262b71a309357bbffa2fb5efe8ce6c9a906ec29c93ae06d5",
       "november28_previous": "39e6360d06c01aad262b71a309357bbffa2fb5efe8ce6c9a906ec29c93ae06d5",
       "december08_previous": "39e6360d06c01aad262b71a309357bbffa2fb5efe8ce6c9a906ec29c93ae06d5",
       "december18_previous": "39e6360d06c01aad262b71a309357bbffa2fb5efe8ce6c9a906ec29c93ae06d5",
       "december19_previous": "39e6360d06c01aad262b71a309357bbffa2fb5efe8ce6c9a906ec29c93ae06d5",
-      "december20_previous": "39e6360d06c01aad262b71a309357bbffa2fb5efe8ce6c9a906ec29c93ae06d5"
+      "december20_previous": "39e6360d06c01aad262b71a309357bbffa2fb5efe8ce6c9a906ec29c93ae06d5",
+      "december22_previous": "bf38ad30628d7737202b7e1162617b6adbc0b356d2f5f5ac998bd0c0981eea56"
     },
     "gpu/shadps4/video_core/texture_cache/image_info.cpp": {
       "before": "e04b8cacf580f0994349abfce8863969baf4f3836bf6bb9b093fac9f6f604636",
@@ -673,7 +728,8 @@
       "december08_previous": "ac8e0d8917cf87009d38155c39f58b3b632abe4d263c48579e7a3ce9f7583772",
       "december18_previous": "ac8e0d8917cf87009d38155c39f58b3b632abe4d263c48579e7a3ce9f7583772",
       "december19_previous": "ac8e0d8917cf87009d38155c39f58b3b632abe4d263c48579e7a3ce9f7583772",
-      "december20_previous": "ac8e0d8917cf87009d38155c39f58b3b632abe4d263c48579e7a3ce9f7583772"
+      "december20_previous": "ac8e0d8917cf87009d38155c39f58b3b632abe4d263c48579e7a3ce9f7583772",
+      "december22_previous": "ac8e0d8917cf87009d38155c39f58b3b632abe4d263c48579e7a3ce9f7583772"
     },
     "gpu/shadps4/video_core/renderer_metal/mtl_recorder.mm": {
       "before": "6c92803d80ab067fb0a90ad53cd91ef2abb9b2a5f4652734826a4548aaabb74d",
@@ -685,7 +741,8 @@
       "december08_previous": "b53c9f7ba5b06ba3943c6f77c725c927a96c8f5ce781f2f697e4c000fc9a26a6",
       "december18_previous": "a1f6624e769b68c418a6b82be5c9fa8772f1f4ea8544019df2932721f2974469",
       "december19_previous": "a1f6624e769b68c418a6b82be5c9fa8772f1f4ea8544019df2932721f2974469",
-      "december20_previous": "a1f6624e769b68c418a6b82be5c9fa8772f1f4ea8544019df2932721f2974469"
+      "december20_previous": "a1f6624e769b68c418a6b82be5c9fa8772f1f4ea8544019df2932721f2974469",
+      "december22_previous": "a1f6624e769b68c418a6b82be5c9fa8772f1f4ea8544019df2932721f2974469"
     },
     "gpu/shadps4/shader_recompiler/backend/spirv/emit_spirv_context_get_set.cpp": {
       "before": "3b727eb091ea5dadea54574105e7b1504cede1138fded8a4b735adffe59921bd",
@@ -697,7 +754,8 @@
       "december08_previous": "2847133984c2219e01a783a959a32e9411ff159debe662859e6e488b156991e9",
       "december18_previous": "2847133984c2219e01a783a959a32e9411ff159debe662859e6e488b156991e9",
       "december19_previous": "2847133984c2219e01a783a959a32e9411ff159debe662859e6e488b156991e9",
-      "december20_previous": "2847133984c2219e01a783a959a32e9411ff159debe662859e6e488b156991e9"
+      "december20_previous": "2847133984c2219e01a783a959a32e9411ff159debe662859e6e488b156991e9",
+      "december22_previous": "0fa6a2b6205d5e554c16474a64e050c7515c38524243819cbc3ed1b2cec43f9c"
     },
     "gpu/shadps4/shader_recompiler/ir/passes/resource_patching_pass.cpp": {
       "before": "34e81534df03b136497141b1e0e6da8c4b2a12b0a6e0d1027a7a7d6eba8b9c2f",
@@ -709,7 +767,8 @@
       "december08_previous": "6a7239e65ef50ff25d19fa418fd674a257e8966bc389deb9129bf2f30ff92fe2",
       "december18_previous": "6a7239e65ef50ff25d19fa418fd674a257e8966bc389deb9129bf2f30ff92fe2",
       "december19_previous": "6a7239e65ef50ff25d19fa418fd674a257e8966bc389deb9129bf2f30ff92fe2",
-      "december20_previous": "6a7239e65ef50ff25d19fa418fd674a257e8966bc389deb9129bf2f30ff92fe2"
+      "december20_previous": "6a7239e65ef50ff25d19fa418fd674a257e8966bc389deb9129bf2f30ff92fe2",
+      "december22_previous": "6a7239e65ef50ff25d19fa418fd674a257e8966bc389deb9129bf2f30ff92fe2"
     },
     "gpu/shadps4/video_core/buffer_cache/range_set.h": {
       "after": "11c7c19424915e518dd3e3038bf90fd6da9dc29fef65582d40cdd6386d042e6b",
@@ -721,7 +780,8 @@
       "december08_previous": "11c7c19424915e518dd3e3038bf90fd6da9dc29fef65582d40cdd6386d042e6b",
       "december18_previous": "11c7c19424915e518dd3e3038bf90fd6da9dc29fef65582d40cdd6386d042e6b",
       "december19_previous": "11c7c19424915e518dd3e3038bf90fd6da9dc29fef65582d40cdd6386d042e6b",
-      "december20_previous": "11c7c19424915e518dd3e3038bf90fd6da9dc29fef65582d40cdd6386d042e6b"
+      "december20_previous": "11c7c19424915e518dd3e3038bf90fd6da9dc29fef65582d40cdd6386d042e6b",
+      "december22_previous": "11c7c19424915e518dd3e3038bf90fd6da9dc29fef65582d40cdd6386d042e6b"
     },
     "gpu/shadps4/shader_recompiler/frontend/translate/translate.cpp": {
       "before": "8efbfedcfe5dafec14cb38c147fe317ad9061138f4d4df611ce7040a15027e9e",
@@ -733,7 +793,8 @@
       "december08_previous": "f565db27f2fca1d5057030c64a2f8ba7e11c443dfdb2798e986a8ddd7b58a23d",
       "december18_previous": "f565db27f2fca1d5057030c64a2f8ba7e11c443dfdb2798e986a8ddd7b58a23d",
       "december19_previous": "f565db27f2fca1d5057030c64a2f8ba7e11c443dfdb2798e986a8ddd7b58a23d",
-      "december20_previous": "f565db27f2fca1d5057030c64a2f8ba7e11c443dfdb2798e986a8ddd7b58a23d"
+      "december20_previous": "f565db27f2fca1d5057030c64a2f8ba7e11c443dfdb2798e986a8ddd7b58a23d",
+      "december22_previous": "f565db27f2fca1d5057030c64a2f8ba7e11c443dfdb2798e986a8ddd7b58a23d"
     },
     "gpu/shadps4/shader_recompiler/frontend/translate/vector_memory.cpp": {
       "before": "79591dd05d5244713f745fe42dc81fc96cce9dc0682a537dbbe4cd51a0631195",
@@ -745,7 +806,8 @@
       "december08_previous": "4355ee6bce443fb86126df30bc513261a59bca0187944c9684c6e4992f16561c",
       "december18_previous": "4355ee6bce443fb86126df30bc513261a59bca0187944c9684c6e4992f16561c",
       "december19_previous": "4355ee6bce443fb86126df30bc513261a59bca0187944c9684c6e4992f16561c",
-      "december20_previous": "4355ee6bce443fb86126df30bc513261a59bca0187944c9684c6e4992f16561c"
+      "december20_previous": "4355ee6bce443fb86126df30bc513261a59bca0187944c9684c6e4992f16561c",
+      "december22_previous": "4355ee6bce443fb86126df30bc513261a59bca0187944c9684c6e4992f16561c"
     },
     "gpu/shadps4/shader_recompiler/ir/passes/lower_buffer_format_to_raw.cpp": {
       "before": "2b9777301422c946d01818a675e41284c97962580860ff2a876da4c6b435cc1c",
@@ -757,7 +819,8 @@
       "december08_previous": "40b98dfe3c927d728c84f32891287ecdfde701461e8f37be1f125a269a96110f",
       "december18_previous": "40b98dfe3c927d728c84f32891287ecdfde701461e8f37be1f125a269a96110f",
       "december19_previous": "40b98dfe3c927d728c84f32891287ecdfde701461e8f37be1f125a269a96110f",
-      "december20_previous": "40b98dfe3c927d728c84f32891287ecdfde701461e8f37be1f125a269a96110f"
+      "december20_previous": "40b98dfe3c927d728c84f32891287ecdfde701461e8f37be1f125a269a96110f",
+      "december22_previous": "40b98dfe3c927d728c84f32891287ecdfde701461e8f37be1f125a269a96110f"
     },
     "gpu/shadps4/shader_recompiler/ir/reg.h": {
       "before": "430c07f7800ccbbeda0cd0084f7766fbcf6b54dbe5922171e19be3579def8014",
@@ -769,7 +832,8 @@
       "december08_previous": "60733c8a78981a53068c9de116b385c74d23c3174b9611998e0ab981588feffb",
       "december18_previous": "60733c8a78981a53068c9de116b385c74d23c3174b9611998e0ab981588feffb",
       "december19_previous": "60733c8a78981a53068c9de116b385c74d23c3174b9611998e0ab981588feffb",
-      "december20_previous": "60733c8a78981a53068c9de116b385c74d23c3174b9611998e0ab981588feffb"
+      "december20_previous": "60733c8a78981a53068c9de116b385c74d23c3174b9611998e0ab981588feffb",
+      "december22_previous": "60733c8a78981a53068c9de116b385c74d23c3174b9611998e0ab981588feffb"
     },
     "gpu/shadps4/shader_recompiler/ir/reinterpret.h": {
       "before": "cdb051c35fbfa8974767962a922550a74f89f799842084006302e591745aed87",
@@ -781,7 +845,8 @@
       "december08_previous": "fe44520b3995e089b01a0e8426df55c7f75cb9e22161ffbd057d6f82c78cb109",
       "december18_previous": "fe44520b3995e089b01a0e8426df55c7f75cb9e22161ffbd057d6f82c78cb109",
       "december19_previous": "fe44520b3995e089b01a0e8426df55c7f75cb9e22161ffbd057d6f82c78cb109",
-      "december20_previous": "fe44520b3995e089b01a0e8426df55c7f75cb9e22161ffbd057d6f82c78cb109"
+      "december20_previous": "fe44520b3995e089b01a0e8426df55c7f75cb9e22161ffbd057d6f82c78cb109",
+      "december22_previous": "fe44520b3995e089b01a0e8426df55c7f75cb9e22161ffbd057d6f82c78cb109"
     },
     "gpu/shadps4/shader_recompiler/runtime_info.h": {
       "before": "e6eb61785cf8607d7dc05ac422b9b89d5123b1dca9e160a23a0403da6d3e024b",
@@ -793,7 +858,8 @@
       "december08_previous": "153a21ad90247d5ccf92c79bb0822e56bea6b946cf5416a9f1b561570bb3b2e6",
       "december18_previous": "153a21ad90247d5ccf92c79bb0822e56bea6b946cf5416a9f1b561570bb3b2e6",
       "december19_previous": "153a21ad90247d5ccf92c79bb0822e56bea6b946cf5416a9f1b561570bb3b2e6",
-      "december20_previous": "153a21ad90247d5ccf92c79bb0822e56bea6b946cf5416a9f1b561570bb3b2e6"
+      "december20_previous": "153a21ad90247d5ccf92c79bb0822e56bea6b946cf5416a9f1b561570bb3b2e6",
+      "december22_previous": "153a21ad90247d5ccf92c79bb0822e56bea6b946cf5416a9f1b561570bb3b2e6"
     },
     "gpu/shadps4/shader_recompiler/specialization.h": {
       "before": "b5528d349b6461d4372de2fd5266fc0500d7b21a7136cca2a720f5590084caa8",
@@ -805,7 +871,8 @@
       "december08_previous": "e06d47957b8631e33f747ba1f7bd20cef45bc31d401201f3c0f0b23475f40299",
       "december18_previous": "e06d47957b8631e33f747ba1f7bd20cef45bc31d401201f3c0f0b23475f40299",
       "december19_previous": "e06d47957b8631e33f747ba1f7bd20cef45bc31d401201f3c0f0b23475f40299",
-      "december20_previous": "e06d47957b8631e33f747ba1f7bd20cef45bc31d401201f3c0f0b23475f40299"
+      "december20_previous": "e06d47957b8631e33f747ba1f7bd20cef45bc31d401201f3c0f0b23475f40299",
+      "december22_previous": "e06d47957b8631e33f747ba1f7bd20cef45bc31d401201f3c0f0b23475f40299"
     },
     "gpu/shadps4/video_core/amdgpu/pixel_format.h": {
       "before": "d96811bd664a8794f36f103de32849beb79c94027809aeb7d274be38f0607e5f",
@@ -817,7 +884,8 @@
       "december08_previous": "38c1d85a6a56b6bfaff0e571932340dd885be45eaa1531394bcfc9f8b01297fd",
       "december18_previous": "38c1d85a6a56b6bfaff0e571932340dd885be45eaa1531394bcfc9f8b01297fd",
       "december19_previous": "38c1d85a6a56b6bfaff0e571932340dd885be45eaa1531394bcfc9f8b01297fd",
-      "december20_previous": "38c1d85a6a56b6bfaff0e571932340dd885be45eaa1531394bcfc9f8b01297fd"
+      "december20_previous": "38c1d85a6a56b6bfaff0e571932340dd885be45eaa1531394bcfc9f8b01297fd",
+      "december22_previous": "38c1d85a6a56b6bfaff0e571932340dd885be45eaa1531394bcfc9f8b01297fd"
     },
     "gpu/shadps4/video_core/amdgpu/pm4_cmds.h": {
       "before": "69e249d2bb1fd483600c30ff6c88638589723e040e627a0a7324f517cc9b5aeb",
@@ -829,7 +897,8 @@
       "december08_previous": "e15a70d1b5d8225ee6e0677fb683835fc1cb37c867acf13002192526943b2add",
       "december18_previous": "e15a70d1b5d8225ee6e0677fb683835fc1cb37c867acf13002192526943b2add",
       "december19_previous": "e15a70d1b5d8225ee6e0677fb683835fc1cb37c867acf13002192526943b2add",
-      "december20_previous": "e15a70d1b5d8225ee6e0677fb683835fc1cb37c867acf13002192526943b2add"
+      "december20_previous": "e15a70d1b5d8225ee6e0677fb683835fc1cb37c867acf13002192526943b2add",
+      "december22_previous": "e15a70d1b5d8225ee6e0677fb683835fc1cb37c867acf13002192526943b2add"
     },
     "gpu/shadps4/video_core/amdgpu/resource.h": {
       "before": "f9e0e4766948cfa3bf8a69d2e26174a5355d2712838d701defe58847685aaec1",
@@ -841,7 +910,8 @@
       "december08_previous": "434a18a10bea423256c6c190a5f4d36e3411b3f190db79d116565540b683b821",
       "december18_previous": "434a18a10bea423256c6c190a5f4d36e3411b3f190db79d116565540b683b821",
       "december19_previous": "434a18a10bea423256c6c190a5f4d36e3411b3f190db79d116565540b683b821",
-      "december20_previous": "434a18a10bea423256c6c190a5f4d36e3411b3f190db79d116565540b683b821"
+      "december20_previous": "434a18a10bea423256c6c190a5f4d36e3411b3f190db79d116565540b683b821",
+      "december22_previous": "434a18a10bea423256c6c190a5f4d36e3411b3f190db79d116565540b683b821"
     },
     "gpu/shadps4/video_core/renderer_metal/mtl_present.mm": {
       "before": "c89777a5c66bb923b73d01021b0314391257cfaae9a86e0a9a2a23deadc597b2",
@@ -853,7 +923,8 @@
       "december08_previous": "c946ab544ac72daf56050c9dc5c6a922fb51a1865288ab2c6885ff567cd05d40",
       "december18_previous": "c946ab544ac72daf56050c9dc5c6a922fb51a1865288ab2c6885ff567cd05d40",
       "december19_previous": "c946ab544ac72daf56050c9dc5c6a922fb51a1865288ab2c6885ff567cd05d40",
-      "december20_previous": "c946ab544ac72daf56050c9dc5c6a922fb51a1865288ab2c6885ff567cd05d40"
+      "december20_previous": "c946ab544ac72daf56050c9dc5c6a922fb51a1865288ab2c6885ff567cd05d40",
+      "december22_previous": "c946ab544ac72daf56050c9dc5c6a922fb51a1865288ab2c6885ff567cd05d40"
     },
     "gpu/shadps4/video_core/texture_cache/image_view.cpp": {
       "before": "ec551ae0bb424873e008b8b1d745f6b506adde561325e532d44bb9f941dc8757",
@@ -865,7 +936,8 @@
       "december08_previous": "fb847d550bda10969663da94599c3d95d7a84a19940b12497a62ace2e61644fc",
       "december18_previous": "fb847d550bda10969663da94599c3d95d7a84a19940b12497a62ace2e61644fc",
       "december19_previous": "fb847d550bda10969663da94599c3d95d7a84a19940b12497a62ace2e61644fc",
-      "december20_previous": "fb847d550bda10969663da94599c3d95d7a84a19940b12497a62ace2e61644fc"
+      "december20_previous": "fb847d550bda10969663da94599c3d95d7a84a19940b12497a62ace2e61644fc",
+      "december22_previous": "fb847d550bda10969663da94599c3d95d7a84a19940b12497a62ace2e61644fc"
     },
     "gpu/cp/cp_decoder.cpp": {
       "before": "fa077b4d76b81484286e2bb31001bee46e6fce91728897703b775efef1921121",
@@ -877,7 +949,8 @@
       "december08_previous": "fa077b4d76b81484286e2bb31001bee46e6fce91728897703b775efef1921121",
       "december18_previous": "3f88462ef04586bb0c9db4f44743a6ca7f9072ceea9accd7cc8c6af796c11b12",
       "december19_previous": "3f88462ef04586bb0c9db4f44743a6ca7f9072ceea9accd7cc8c6af796c11b12",
-      "december20_previous": "3f88462ef04586bb0c9db4f44743a6ca7f9072ceea9accd7cc8c6af796c11b12"
+      "december20_previous": "3f88462ef04586bb0c9db4f44743a6ca7f9072ceea9accd7cc8c6af796c11b12",
+      "december22_previous": "3f88462ef04586bb0c9db4f44743a6ca7f9072ceea9accd7cc8c6af796c11b12"
     },
     "gpu/shadps4/video_core/renderer_vulkan/vk_command_recorder.cpp": {
       "before": "f5cbb8ff8dca8fb61efaa572970d6e74636861a0b6b7355b66d588c4c136294d",
@@ -889,7 +962,8 @@
       "december08_previous": "f5cbb8ff8dca8fb61efaa572970d6e74636861a0b6b7355b66d588c4c136294d",
       "december18_previous": "ef7a942ffb9e49b9b1d0adbf43af1dd7c896d8b3099919d384dc8da80a7cca26",
       "december19_previous": "ef7a942ffb9e49b9b1d0adbf43af1dd7c896d8b3099919d384dc8da80a7cca26",
-      "december20_previous": "ef7a942ffb9e49b9b1d0adbf43af1dd7c896d8b3099919d384dc8da80a7cca26"
+      "december20_previous": "ef7a942ffb9e49b9b1d0adbf43af1dd7c896d8b3099919d384dc8da80a7cca26",
+      "december22_previous": "ef7a942ffb9e49b9b1d0adbf43af1dd7c896d8b3099919d384dc8da80a7cca26"
     },
     "gpu/shadps4/video_core/renderer_vulkan/vk_frame_capture.cpp": {
       "before": "d7f7923b968f63ab67612cbc87d2ff00e7d07802ebed76596fbcbd5a18c542fe",
@@ -901,7 +975,8 @@
       "december08_previous": "d7f7923b968f63ab67612cbc87d2ff00e7d07802ebed76596fbcbd5a18c542fe",
       "december18_previous": "e603b5b6dd608130efc58af47cf526c62101a56b33ffa7acf17a91c4d77504f0",
       "december19_previous": "e603b5b6dd608130efc58af47cf526c62101a56b33ffa7acf17a91c4d77504f0",
-      "december20_previous": "e603b5b6dd608130efc58af47cf526c62101a56b33ffa7acf17a91c4d77504f0"
+      "december20_previous": "e603b5b6dd608130efc58af47cf526c62101a56b33ffa7acf17a91c4d77504f0",
+      "december22_previous": "e603b5b6dd608130efc58af47cf526c62101a56b33ffa7acf17a91c4d77504f0"
     },
     "gpu/shim/bbport_gnm_hooks.cpp": {
       "before": "b5234c692ff3750775770dd0da099057080a43523d48158fd0d40700710b0ff6",
@@ -913,7 +988,8 @@
       "december08_previous": "b5234c692ff3750775770dd0da099057080a43523d48158fd0d40700710b0ff6",
       "december18_previous": "9ea17d6b26eea1ed1c6e07fd712abf68ba1e45757fda7f9e4241fe22d8bd3432",
       "december19_previous": "9ea17d6b26eea1ed1c6e07fd712abf68ba1e45757fda7f9e4241fe22d8bd3432",
-      "december20_previous": "9ea17d6b26eea1ed1c6e07fd712abf68ba1e45757fda7f9e4241fe22d8bd3432"
+      "december20_previous": "9ea17d6b26eea1ed1c6e07fd712abf68ba1e45757fda7f9e4241fe22d8bd3432",
+      "december22_previous": "9ea17d6b26eea1ed1c6e07fd712abf68ba1e45757fda7f9e4241fe22d8bd3432"
     }
   },
   "patches": {
@@ -925,7 +1001,8 @@
     "sotc-december-geometry.patch.json": "4b0314dd3d72c7e91ec7237b0d4bb96373ae422e71cbce5ff5a2991be7e8b166",
     "sotc-temple.patch.json": "a6110d88e3723689f760e28e97f84974c1e465d67aafcd69ab7dceb2e7d12a18",
     "sotc-surface-inputs.patch.json": "97bca189d06da215f5b44244a6c729335acae37ecef4392372fc0e3f99d497fa",
-    "sotc-temple-curves.patch.json": "510d8280e698c3b43e1443c388f07570e347b7e5f00a3e30b93201c3c84500a3"
+    "sotc-temple-curves.patch.json": "510d8280e698c3b43e1443c388f07570e347b7e5f00a3e30b93201c3c84500a3",
+    "sotc-ordered-render.patch.json": "bb027062053467ea04581a035851b176f63b3fad5cd6e765f201adf828fcaf4a"
   },
   "local_adaptations": [
     "sotc-submission-trace-v1",
@@ -987,7 +1064,8 @@
     "November 28: checked RangeSet and cleared CMask adaptations, with randomized interval and metadata-read fixtures.",
     "December 8: model interpolation for supported fragment inputs, separate buffer and texture format mappings, direct readback completion before eviction and framebuffer-only presentation between captures. Shader cache 47/10, pipeline key 7.",
     "December 18: recognize PM4 NOP padding, bound counter reservations and carry marked indirect geometry through the native Metal and Vulkan recorders.",
-    "sotc-temple-curves-v1"
+    "sotc-temple-curves-v1",
+    "sotc-ordered-render-v1"
   ],
   "submodule_overrides": {
     "gpu/third_party/imgui": {
@@ -1052,5 +1130,16 @@
     "sotc-december-geometry.patch.json",
     "sotc-temple.patch.json",
     "sotc-surface-inputs.patch.json"
+  ],
+  "december22_previous_patches": [
+    "sotc-metal-adapter-20261029.patch.json",
+    "sotc-buffer-corrections.patch.json",
+    "sotc-reference-renderer.patch.json",
+    "sotc-range-cmask.patch.json",
+    "sotc-december-renderer.patch.json",
+    "sotc-december-geometry.patch.json",
+    "sotc-temple.patch.json",
+    "sotc-surface-inputs.patch.json",
+    "sotc-temple-curves.patch.json"
   ]
 }
